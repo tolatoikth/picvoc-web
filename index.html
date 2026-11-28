@@ -811,6 +811,7 @@
           matchBestTimes: state.matchBestTimes,
           blastBestScores: state.blastBestScores,
           peakBestScores: state.peakBestScores,
+          spireBest: state.spireBest,
           preferredUSVoice: state.preferredUSVoice,
           preferredUKVoice: state.preferredUKVoice,
           useRealDictAudio: state.useRealDictAudio,
@@ -858,6 +859,7 @@
       matchBestTimes: (saved.matchBestTimes && typeof saved.matchBestTimes === 'object') ? saved.matchBestTimes : {},
       blastBestScores: (saved.blastBestScores && typeof saved.blastBestScores === 'object') ? saved.blastBestScores : {},
       peakBestScores: (saved.peakBestScores && typeof saved.peakBestScores === 'object') ? saved.peakBestScores : { bestScore: 0, summits: 0 },
+      spireBest: (saved.spireBest && typeof saved.spireBest === 'object') ? saved.spireBest : { bestFloor: 0, bestScore: 0, bestCrit: 0, clears: 0 },
       profile: {
         nickname: (saved.profile && saved.profile.nickname) || '',
         mascot: (saved.profile && saved.profile.mascot) || 'cat',
@@ -4989,6 +4991,11 @@
       if (peakState.screen === 'setup') return renderPeakSetup();
       if (peakState.screen === 'play') return renderPeakPlay();
       if (peakState.screen === 'win') return renderPeakWin();
+      if (spireState.screen === 'setup') return renderSpireSetup();
+      if (spireState.screen === 'play') return renderSpirePlay();
+      if (spireState.screen === 'chest') return renderSpireChest();
+      if (spireState.screen === 'choice') return renderSpireChoice();
+      if (spireState.screen === 'end') return renderSpireEnd();
 
       // Games Hub (Modern Playful 3-Game Showcase)
       const best8 = state.matchBestTimes['8_en-vi'];
@@ -5013,7 +5020,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Game #1: KaDoc Match Pro (LIVE!) -->
             <div class="rounded-3xl bg-white border-2 border-[#DDD6FE] shadow-md overflow-hidden flex flex-col card-hover">
               <div class="aspect-[16/9] bg-gradient-to-br from-[#2E1065] via-[#4C1D95] to-[#6D28D9] p-4 flex items-center justify-center relative overflow-hidden">
@@ -5085,6 +5092,33 @@
                 <button data-action="peak-open-setup" type="button"
                   class="btn-tactile w-full py-3 rounded-2xl bg-[#FFCD1F] hover:bg-[#F59E0B] border-[#D97706] text-[#160A33] font-extrabold text-sm flex items-center justify-center gap-2">
                   <span>Chinh phục đỉnh núi</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Game #4: KaDoc Spire RPG Dungeon (NEW!) -->
+            <div class="rounded-3xl bg-white border-2 border-[#C4B5FD] shadow-lg overflow-hidden flex flex-col card-hover ring-2 ring-[#7C3AED]/15">
+              <div class="aspect-[16/9] bg-gradient-to-br from-[#09051A] via-[#2E1065] to-[#7F1D1D] p-4 flex items-center justify-center relative overflow-hidden">
+                <div class="pointer-events-none absolute inset-0 opacity-30" style="background:radial-gradient(circle at 72% 45%, #F43F5E, transparent 52%), radial-gradient(circle at 28% 60%, #2EF29B, transparent 50%);"></div>
+                <svg class="w-32 h-24 relative z-10" viewBox="0 0 120 84" fill="none">
+                  <circle cx="60" cy="42" r="30" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
+                  <path d="M60 12 L72 34 L96 42 L72 50 L60 72 L48 50 L24 42 L48 34 Z" fill="#7C3AED" opacity="0.35" stroke="#FFCD1F" stroke-width="2"/>
+                  <path d="M40 62 L78 22" stroke="#2EF29B" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M68 20 L80 20 L80 32" stroke="#2EF29B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="38" cy="64" r="4.5" fill="#FFCD1F"/>
+                </svg>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#F43F5E] to-[#A855F7] text-white text-[10px] font-black uppercase shadow">Mới · RPG 60FPS</span>
+                ${state.spireBest && state.spireBest.bestFloor ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/50 text-[#FFCD1F] text-[10px] font-black">Tầng ${state.spireBest.bestFloor} · ${state.spireBest.bestScore}đ</span>` : ''}
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="text-lg font-extrabold text-[#160A33]">KaDoc Spire — Hầm Ngục Quái Vật</h3>
+                  <p class="text-xs text-[#5B5373] mt-1 leading-relaxed">Chiến đấu RPG qua 5 tầng hầm ngục &amp; Trùm Hắc Long bằng từ vựng: tung đòn Chí Mạng, Sét liên hoàn, Siêu Tốc và âm thanh chiến đấu 60fps.</p>
+                </div>
+                <button data-action="spire-open-setup" type="button"
+                  class="btn-tactile w-full py-3 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#EC4899] hover:from-[#6D28D9] hover:to-[#DB2777] border-[#5B21B6] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md">
+                  <span>Vào Hầm Ngục ngay</span>
                   <span>&rarr;</span>
                 </button>
               </div>
@@ -7650,6 +7684,1746 @@
       `;
     }
 
+
+    // =========================================================================
+    // GAME #4: KADOC SPIRE — HẦM NGỤC QUÁI VẬT RPG 60FPS (ĐỢT 1 CORE ENGINE)
+    // =========================================================================
+    const SPIRE_DIFFICULTIES = {
+      novice: { id: 'novice', name: 'Tân Binh',   heroHp: 120, enemyDmgMul: 0.85, enemyHpMul: 0.88, speedWin: 4.5, scoreMul: 1.0, sub: '120 HP · Siêu Tốc 4.5s · Dễ làm quen' },
+      warrior:{ id: 'warrior',name: 'Chiến Binh', heroHp: 100, enemyDmgMul: 1.0,  enemyHpMul: 1.0,  speedWin: 3.5, scoreMul: 1.2, sub: '100 HP · Siêu Tốc 3.5s · +20% điểm' },
+      legend: { id: 'legend', name: 'Huyền Thoại',heroHp: 85,  enemyDmgMul: 1.25, enemyHpMul: 1.2,  speedWin: 2.8, scoreMul: 1.5, sub: '85 HP · Siêu Tốc 2.8s · +50% điểm' }
+    };
+
+    const SPIRE_FLOORS = [
+      {
+        floor: 1, biome: 'crystal', zone: 'Hang Đá Pha Lê',
+        monsterName: 'Slime Pha Lê', monsterTitle: 'Quái Tầng 1',
+        hp: 260, atk: 14, isBoss: false,
+        arenaBg: 'from-[#120729] via-[#24104A] to-[#0F172A]',
+        accent: '#A855F7', accentSoft: 'text-purple-300'
+      },
+      {
+        floor: 2, biome: 'venom', zone: 'Rừng Độc Huyền Bí',
+        monsterName: 'Dơi Bóng Đêm', monsterTitle: 'Quái Tầng 2',
+        hp: 340, atk: 17, isBoss: false,
+        arenaBg: 'from-[#041E17] via-[#0B3228] to-[#0F172A]',
+        accent: '#2EF29B', accentSoft: 'text-emerald-300'
+      },
+      {
+        floor: 3, biome: 'magma', zone: 'Pháo Đài Dung Nham',
+        monsterName: 'Golem Nham Thạch', monsterTitle: 'Quái Tầng 3',
+        hp: 430, atk: 20, isBoss: false,
+        arenaBg: 'from-[#2A0A0A] via-[#45110B] to-[#111827]',
+        accent: '#F97316', accentSoft: 'text-orange-300'
+      },
+      {
+        floor: 4, biome: 'glacier', zone: 'Đền Băng Vĩnh Cửu',
+        monsterName: 'Pháp Sư Băng Giá', monsterTitle: 'Quái Tầng 4',
+        hp: 520, atk: 23, isBoss: false,
+        arenaBg: 'from-[#041527] via-[#0B2D48] to-[#0F172A]',
+        accent: '#38BDF8', accentSoft: 'text-sky-300'
+      },
+      {
+        floor: 5, biome: 'void', zone: 'Ngai Vàng Hư Không',
+        monsterName: 'Hắc Long Hư Không', monsterTitle: 'TRÙM CUỐI TẦNG 5',
+        hp: 720, atk: 28, isBoss: true,
+        arenaBg: 'from-[#080318] via-[#2B094A] to-[#4C0519]',
+        accent: '#FFCD1F', accentSoft: 'text-amber-300'
+      }
+    ];
+
+    const spireState = {
+      screen: 'hub',          // hub | setup | play | end
+      selectedTopics: ['education'],
+      difficulty: 'warrior',  // novice | warrior | legend
+      mode: 'mixed',          // mixed | vi2en | audio2vi
+      soundOn: true,
+      floor: 1,
+      heroHp: 100,
+      heroMaxHp: 100,
+      heroShield: 15,
+      monsterHp: 260,
+      monsterMaxHp: 260,
+      score: 0,
+      gold: 0,
+      combo: 0,
+      maxCombo: 0,
+      bestCrit: 0,
+      attempts: 0,
+      correctCount: 0,
+      speedHits: 0,
+      critHits: 0,
+      relics: [],             // Array of owned relic IDs
+      relicChoices: [],       // 3 relics offered in chest screen
+      phoenixUsed: false,
+      endlessMode: false,
+      bossCleared: false,
+      cursesBroken: 0,
+      cursedWords: [],
+      pool: [],
+      queue: [],
+      history: [],
+      historyIdx: -1,
+      currentItem: null,
+      options: [],
+      answered: false,
+      pickedId: null,
+      lastCorrect: false,
+      qStartTime: 0,
+      statusBanner: '',
+      won: false,
+      isNewRecord: false,
+      autoNextTimer: null
+    };
+
+    // Custom Multi-Layered Web Audio RPG SFX Synthesizer
+    const spireSfx = (function() {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        return ctx;
+      }
+      function tone(type, f1, f2, dur, vol, delay = 0) {
+        if (!spireState.soundOn) return;
+        try {
+          const c = getCtx();
+          if (!c) return;
+          if (c.state === 'suspended') c.resume();
+          const now = c.currentTime + delay;
+          const o = c.createOscillator();
+          const g = c.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f1, now);
+          if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(25, f2), now + dur);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g);
+          g.connect(c.destination);
+          o.start(now);
+          o.stop(now + dur + 0.02);
+        } catch (e) {}
+      }
+      function noiseBurst(dur, vol, freq = 1400, delay = 0) {
+        if (!spireState.soundOn) return;
+        try {
+          const c = getCtx();
+          if (!c) return;
+          if (c.state === 'suspended') c.resume();
+          const now = c.currentTime + delay;
+          const len = Math.max(1, Math.floor(c.sampleRate * dur));
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const filt = c.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(freq, now);
+          const g = c.createGain();
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(filt);
+          filt.connect(g);
+          g.connect(c.destination);
+          src.start(now);
+        } catch (e) {}
+      }
+      return {
+        slash() {
+          noiseBurst(0.11, 0.14, 2400, 0);
+          tone('triangle', 560, 190, 0.14, 0.14, 0.02);
+          tone('sine', 784, 1046, 0.14, 0.09, 0.06);
+        },
+        crit() {
+          noiseBurst(0.18, 0.22, 1600, 0);
+          tone('sawtooth', 160, 52, 0.28, 0.18, 0);
+          tone('triangle', 523.25, 1046.5, 0.24, 0.15, 0.04);
+          tone('sine', 659.25, 1318.5, 0.28, 0.12, 0.09);
+          tone('sine', 1567.98, 2093, 0.30, 0.10, 0.14);
+        },
+        lightning() {
+          noiseBurst(0.24, 0.18, 3400, 0.02);
+          tone('sawtooth', 1480, 320, 0.12, 0.11, 0);
+          tone('square', 980, 240, 0.15, 0.09, 0.08);
+          tone('triangle', 1240, 440, 0.18, 0.08, 0.14);
+        },
+        hit() {
+          noiseBurst(0.14, 0.16, 480, 0);
+          tone('sawtooth', 190, 62, 0.22, 0.16, 0);
+          tone('triangle', 140, 75, 0.18, 0.12, 0.05);
+        },
+        shield() {
+          tone('sine', 920, 1380, 0.18, 0.13, 0);
+          tone('triangle', 1480, 1960, 0.22, 0.09, 0.05);
+        },
+        heal() {
+          tone('sine', 523.25, 659.25, 0.18, 0.11, 0);
+          tone('sine', 659.25, 783.99, 0.20, 0.11, 0.09);
+          tone('sine', 783.99, 1046.5, 0.26, 0.12, 0.18);
+        },
+        floorClear() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, i) => tone('triangle', f, f * 1.01, 0.26, 0.14, i * 0.085));
+        },
+        bossRoar() {
+          noiseBurst(0.45, 0.20, 320, 0);
+          tone('sawtooth', 110, 46, 0.55, 0.18, 0);
+          tone('sawtooth', 84, 38, 0.60, 0.15, 0.12);
+        },
+        victory() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+          notes.forEach((f, i) => tone('triangle', f, f, 0.34, 0.15, i * 0.09));
+        },
+        defeat() {
+          const notes = [392, 349.23, 311.13, 261.63];
+          notes.forEach((f, i) => tone('sawtooth', f, f * 0.94, 0.32, 0.11, i * 0.14));
+        },
+        relicPick() {
+          const notes = [587.33, 739.99, 880, 1174.66];
+          notes.forEach((f, i) => tone('sine', f, f * 1.02, 0.24, 0.12, i * 0.065));
+        },
+        curseBreak() {
+          noiseBurst(0.16, 0.16, 2600, 0);
+          tone('triangle', 440, 880, 0.18, 0.13, 0);
+          tone('sine', 880, 1318.5, 0.24, 0.12, 0.09);
+        },
+        phoenixRevive() {
+          noiseBurst(0.32, 0.22, 1200, 0);
+          [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('triangle', f, f * 1.04, 0.34, 0.15, i * 0.07));
+        }
+      };
+    })();
+
+    const SPIRE_RELICS = [
+      { id: 'storm_blade',   name: 'Kiếm Sét Liên Hoàn',  rarity: 'epic',      tag: 'Sử Thi',     desc: 'Mỗi chuỗi Combo x3 giật Sét Thiên Lôi gây +200% sát thương.' },
+      { id: 'crit_dice',     name: 'Xúc Xắc Chí Mạng',    rarity: 'epic',      tag: 'Sử Thi',     desc: 'Tăng +28% tỷ lệ Chí Mạng và nhân x2,6 sát thương khi nổ Crit.' },
+      { id: 'vamp_fang',     name: 'Nanh Hút Máu',        rarity: 'rare',      tag: 'Hiếm',       desc: 'Đánh trong cửa sổ Siêu Tốc hồi ngay +15 HP và +30% sát thương.' },
+      { id: 'oracle_eye',    name: 'Mắt Thần 50/50',      rarity: 'legendary', tag: 'Huyền Thoại',desc: 'Tự động gạch bỏ sẵn 1 đáp án sai ở mọi câu hỏi từ nay về sau.' },
+      { id: 'crystal_aegis', name: 'Khiên Pha Lê',        rarity: 'rare',      tag: 'Hiếm',       desc: 'Nhận +30 Giáp mỗi tầng mới và cộng +4 Giáp sau mỗi đòn đúng.' },
+      { id: 'blood_pact',    name: 'Khế Ước Mạo Hiểm',    rarity: 'legendary', tag: 'Huyền Thoại',desc: 'Hy sinh 20% HP hiện tại để NHÂN ĐÔI (x2) toàn bộ sát thương cả ván.' },
+      { id: 'phoenix_ash',   name: 'Lửa Phượng Hoàng',    rarity: 'legendary', tag: 'Huyền Thoại',desc: 'Hồi sinh 1 lần với 55% HP khi gục ngã và thiêu cháy Quái 180 sát thương.' },
+      { id: 'combo_ring',    name: 'Nhẫn Combo Vô Hạn',   rarity: 'epic',      tag: 'Sử Thi',     desc: 'Mỗi chuỗi Combo cộng thêm +28 sát thương (gấp đôi mức mặc định).' },
+      { id: 'curse_breaker', name: 'Bùa Giải Nguyền',     rarity: 'rare',      tag: 'Hiếm',       desc: 'Phá Từ Bị Nguyền gây x2,4 sát thương và hồi ngay +22 HP.' },
+      { id: 'chrono_glass',  name: 'Đồng Hồ Cát',         rarity: 'rare',      tag: 'Hiếm',       desc: 'Kéo dài cửa sổ Siêu Tốc thêm +2,2 giây để dễ kích hoạt thưởng.' },
+      { id: 'midas_coin',    name: 'Đồng Xu Midas',       rarity: 'rare',      tag: 'Hiếm',       desc: 'Tăng +60% Vàng và +35% Điểm thưởng từ mọi đòn đánh.' },
+      { id: 'reaper_scythe', name: 'Lưỡi Hái Kết Liễu',   rarity: 'epic',      tag: 'Sử Thi',     desc: 'Khi Quái còn dưới 35% máu, đòn đánh đúng tự động nổ Chí Mạng x2,2!' }
+    ];
+
+    function hasSpireRelic(id) {
+      return Array.isArray(spireState.relics) && spireState.relics.includes(id);
+    }
+
+    function getSpireFloorCfg(floorNum) {
+      const idx = Math.max(0, floorNum - 1);
+      if (idx < SPIRE_FLOORS.length) return SPIRE_FLOORS[idx];
+      // Endless scaling floors (Floor 6+)
+      const base = SPIRE_FLOORS[(idx) % SPIRE_FLOORS.length];
+      const extra = floorNum - 5;
+      return {
+        floor: floorNum,
+        biome: extra % 2 === 1 ? 'void' : base.biome,
+        zone: `Vô Tận Tầng ${floorNum} · ${base.zone}`,
+        monsterName: extra % 2 === 1 ? `Ác Long Vô Tận Lv.${extra}` : `${base.monsterName} Hư Không`,
+        monsterTitle: `VÔ TẬN TẦNG ${floorNum}`,
+        hp: Math.round(720 + extra * 175),
+        atk: Math.round(28 + extra * 5),
+        isBoss: true,
+        arenaBg: 'from-[#080318] via-[#2B094A] to-[#4C0519]',
+        accent: '#FFCD1F',
+        accentSoft: 'text-amber-300'
+      };
+    }
+
+    function rollSpireRelicChoices() {
+      const available = SPIRE_RELICS.filter(r => !hasSpireRelic(r.id));
+      const pool = available.length >= 3 ? available : SPIRE_RELICS;
+      spireState.relicChoices = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+    }
+
+    function pickSpireRelic(relicId) {
+      if (spireState.screen !== 'chest') return;
+      const r = SPIRE_RELICS.find(x => x.id === relicId);
+      if (!r) return;
+      if (!hasSpireRelic(r.id)) spireState.relics.push(r.id);
+      if (r.id === 'blood_pact') {
+        const cost = Math.max(1, Math.floor(spireState.heroHp * 0.20));
+        spireState.heroHp = Math.max(1, spireState.heroHp - cost);
+      } else if (r.id === 'crystal_aegis') {
+        spireState.heroShield = Math.min(80, spireState.heroShield + 30);
+      }
+      spireSfx.relicPick();
+      spireState.screen = 'play';
+      setupSpireFloor(spireState.floor + 1);
+      prepareNextSpireQuestion();
+      render();
+    }
+
+    // ==================== 60FPS STUDIO RPG BATTLE ARENA CANVAS ENGINE ====================
+    const spireCanvasEngine = (function() {
+      let rafId = null;
+      let canvas = null;
+      let lastTs = 0;
+      let elapsed = 0;
+
+      // Juice & Combat Animation State
+      let hitstopTimer = 0;
+      let shakeAmp = 0;
+      let flashAlpha = 0;
+      let flashColor = '#FFCD1F';
+      let heroLunge = 0;      // 0..1 forward dash
+      let heroHurt = 0;       // 0..1 red recoil
+      let heroShieldFx = 0;   // 0..1 cyan shield ring
+      let monsterLunge = 0;   // 0..1 counter lunge
+      let monsterHurt = 0;    // 0..1 white hit flash
+      let monsterDie = 0;     // 0..1 dissolve burst
+      let bannerText = '';
+      let bannerSub = '';
+      let bannerLife = 0;
+
+      // Smooth dual-layer RPG ghost HP bars
+      let dispHeroHp = 100;
+      let ghostHeroHp = 100;
+      let dispMonHp = 260;
+      let ghostMonHp = 260;
+
+      // VFX pools
+      let particles = [];
+      let slashes = [];
+      let bolts = [];
+      let floatNums = [];
+      let ambient = [];
+      let curBiome = '';
+
+      function initAmbient(biome) {
+        curBiome = biome;
+        ambient = Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.1 + Math.random() * 2.8,
+          vx: (Math.random() - 0.5) * 0.04,
+          vy: biome === 'magma' ? (-0.08 - Math.random() * 0.14) : biome === 'glacier' ? (0.06 + Math.random() * 0.12) : (-0.02 - Math.random() * 0.05),
+          ph: Math.random() * 6.28,
+          alpha: 0.3 + Math.random() * 0.65
+        }));
+      }
+
+      function spawnParticles(nx, ny, count, colors, speed = 170) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const sp = speed * (0.35 + Math.random() * 0.85);
+          particles.push({
+            nx, ny, ox: 0, oy: 0,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 45,
+            r: 2.2 + Math.random() * 4.5,
+            life: 1.0,
+            decay: 1.1 + Math.random() * 0.85,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function spawnLightningBolt(x1, y1, x2, y2, color) {
+        const segs = [];
+        const steps = 8;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const jx = (i === 0 || i === steps) ? 0 : (Math.random() - 0.5) * 34;
+          const jy = (i === 0 || i === steps) ? 0 : (Math.random() - 0.5) * 20;
+          segs.push({ x: x1 + (x2 - x1) * u + jx, y: y1 + (y2 - y1) * u + jy });
+        }
+        bolts.push({ segs, life: 1.0, color: color || '#38BDF8' });
+      }
+
+      function drawDungeonBiome(ctx, W, H, t, biome) {
+        if (biome === 'crystal') {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#0C0420'); g.addColorStop(0.58, '#230D4A'); g.addColorStop(1, '#120826');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          // Glowing faceted crystal spires
+          const spires = [[0.09, 0.72, 26, 90, '#7C3AED'], [0.22, 0.74, 18, 62, '#A855F7'], [0.80, 0.74, 22, 74, '#C084FC'], [0.92, 0.72, 30, 105, '#6D28D9']];
+          spires.forEach(([px, py, bw, bh, col]) => {
+            const cx = W * px, by = H * py;
+            const pulse = 0.65 + Math.sin(t * 2.4 + px * 10) * 0.2;
+            ctx.fillStyle = col; ctx.globalAlpha = pulse;
+            ctx.beginPath();
+            ctx.moveTo(cx, by - bh);
+            ctx.lineTo(cx + bw * 0.5, by - bh * 0.35);
+            ctx.lineTo(cx + bw * 0.35, by);
+            ctx.lineTo(cx - bw * 0.35, by);
+            ctx.lineTo(cx - bw * 0.5, by - bh * 0.35);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.22)';
+            ctx.beginPath();
+            ctx.moveTo(cx, by - bh); ctx.lineTo(cx + bw * 0.14, by); ctx.lineTo(cx - bw * 0.35, by); ctx.closePath(); ctx.fill();
+            ctx.globalAlpha = 1;
+          });
+        } else if (biome === 'venom') {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#021410'); g.addColorStop(0.6, '#083328'); g.addColorStop(1, '#041A14');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          // Ancient dark trees with glowing emerald runes
+          [0.08, 0.24, 0.76, 0.91].forEach((px, idx) => {
+            const tx = W * px;
+            ctx.fillStyle = '#05221B';
+            ctx.fillRect(tx - 16, 0, 32, H * 0.78);
+            ctx.fillStyle = `rgba(46,242,155,${0.3 + Math.sin(t * 2.8 + idx) * 0.2})`;
+            ctx.fillRect(tx - 3, H * 0.28 + idx * 9, 6, 16);
+            ctx.fillRect(tx - 3, H * 0.44 + idx * 7, 6, 10);
+          });
+          // Misty forest fog
+          const fg = ctx.createLinearGradient(0, H * 0.52, 0, H * 0.85);
+          fg.addColorStop(0, 'rgba(46,242,155,0)');
+          fg.addColorStop(1, 'rgba(46,242,155,0.14)');
+          ctx.fillStyle = fg; ctx.fillRect(0, H * 0.52, W, H * 0.33);
+        } else if (biome === 'magma') {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#140505'); g.addColorStop(0.55, '#3B0D0C'); g.addColorStop(1, '#7C2D12');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          // Obsidian pillars
+          [0.10, 0.88].forEach(px => {
+            ctx.fillStyle = '#18181B';
+            ctx.fillRect(W * px - 22, 0, 44, H * 0.78);
+            ctx.strokeStyle = 'rgba(249,115,22,0.45)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(W * px, H * 0.1); ctx.lineTo(W * px - 6, H * 0.4); ctx.lineTo(W * px + 5, H * 0.72); ctx.stroke();
+          });
+          // Glowing molten lava flow along bottom
+          const lg = ctx.createLinearGradient(0, H * 0.78, 0, H);
+          lg.addColorStop(0, 'rgba(249,115,22,0.55)');
+          lg.addColorStop(1, 'rgba(234,88,12,0.85)');
+          ctx.fillStyle = lg; ctx.fillRect(0, H * 0.82, W, H * 0.18);
+        } else if (biome === 'glacier') {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#020B1C'); g.addColorStop(0.55, '#0B2C4A'); g.addColorStop(1, '#0F172A');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          // Shimmering aurora band
+          ctx.fillStyle = 'rgba(56,189,248,0.14)';
+          ctx.beginPath();
+          ctx.moveTo(0, H * 0.35);
+          for (let x = 0; x <= W; x += 28) ctx.lineTo(x, H * 0.22 + Math.sin(x * 0.015 + t * 1.4) * 14);
+          ctx.lineTo(W, H * 0.45); ctx.lineTo(0, H * 0.45); ctx.closePath(); ctx.fill();
+          // Frosted pillars
+          [0.12, 0.86].forEach(px => {
+            ctx.fillStyle = 'rgba(186,230,253,0.16)';
+            ctx.fillRect(W * px - 18, 0, 36, H * 0.76);
+          });
+        } else {
+          // VOID THRONE (BOSS)
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#050112'); g.addColorStop(0.5, '#250747'); g.addColorStop(1, '#3F0519');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          // Massive rotating cosmic rune circle behind Boss!
+          ctx.save();
+          ctx.translate(W * 0.70, H * 0.48);
+          ctx.rotate(t * 0.35);
+          ctx.strokeStyle = 'rgba(255,205,31,0.28)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([8, 6]);
+          ctx.strokeStyle = 'rgba(192,132,252,0.35)';
+          ctx.beginPath(); ctx.arc(0, 0, 58, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          for (let r = 0; r < 6; r++) {
+            const a = (Math.PI * 2 * r) / 6;
+            ctx.beginPath(); ctx.moveTo(Math.cos(a) * 58, Math.sin(a) * 58); ctx.lineTo(Math.cos(a) * 74, Math.sin(a) * 74); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Stone Dungeon Battle Floor Platform
+        const fy = H * 0.76;
+        const flGrad = ctx.createLinearGradient(0, fy, 0, H);
+        flGrad.addColorStop(0, biome === 'magma' ? '#291512' : biome === 'glacier' ? '#1E3A5F' : '#1E1B4B');
+        flGrad.addColorStop(1, '#070913');
+        ctx.fillStyle = flGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, fy + 10);
+        ctx.quadraticCurveTo(W * 0.5, fy - 12, W, fy + 10);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+        ctx.fill();
+
+        // Glowing arena floor rune line
+        ctx.strokeStyle = biome === 'magma' ? 'rgba(249,115,22,0.55)' : biome === 'venom' ? 'rgba(46,242,155,0.5)' : biome === 'glacier' ? 'rgba(56,189,248,0.55)' : 'rgba(192,132,252,0.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, fy + 10);
+        ctx.quadraticCurveTo(W * 0.5, fy - 12, W, fy + 10);
+        ctx.stroke();
+
+        // Ambient particles
+        ambient.forEach(a => {
+          a.x += a.vx * 0.016; a.y += a.vy * 0.016;
+          if (a.y < -0.05) { a.y = 1.05; a.x = Math.random(); }
+          if (a.y > 1.05)  { a.y = -0.05; a.x = Math.random(); }
+          if (a.x < -0.05) a.x = 1.05;
+          if (a.x > 1.05)  a.x = -0.05;
+          const col = biome === 'magma' ? '251,146,60' : biome === 'venom' ? '46,242,155' : biome === 'glacier' ? '186,230,253' : biome === 'void' ? '255,205,31' : '196,181,253';
+          const tw = 0.5 + 0.5 * Math.sin(t * 3 + a.ph);
+          ctx.fillStyle = `rgba(${col},${(a.alpha * tw).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(a.x * W, a.y * H, a.r, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      function drawHero(ctx, x, y, t) {
+        ctx.save();
+        const lungeX = Math.sin(heroLunge * Math.PI) * 95;
+        const hurtX = heroHurt > 0 ? -Math.sin(heroHurt * Math.PI) * 18 : 0;
+        const bob = Math.sin(t * 3.6) * 4;
+        ctx.translate(x + lungeX + hurtX, y + bob);
+
+        // Floor shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.42)';
+        ctx.beginPath(); ctx.ellipse(0, 26, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
+
+        const meta = (typeof getMascotMeta === 'function' && state.profile) ? getMascotMeta(state.profile.mascot) : { color: '#FDBA74', accent: '#FB7185' };
+
+        // Fluttering Royal Cape
+        const cw = Math.sin(t * 8.5) * 6;
+        ctx.fillStyle = '#7C3AED';
+        ctx.beginPath();
+        ctx.moveTo(-10, -10);
+        ctx.quadraticCurveTo(-34, 4 + cw, -40, 22 + cw);
+        ctx.lineTo(-8, 18);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#FFCD1F'; ctx.lineWidth = 2; ctx.stroke();
+
+        // Cute Zodiac Ears
+        ctx.fillStyle = meta.color || '#FDBA74';
+        ctx.beginPath(); ctx.arc(-12, -30, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(12, -30, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = meta.accent || '#FB7185';
+        ctx.beginPath(); ctx.arc(-12, -30, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(12, -30, 4, 0, Math.PI * 2); ctx.fill();
+
+        // Hero Body / Head (3D clay shading)
+        const bGrad = ctx.createRadialGradient(-6, -14, 4, 0, -4, 28);
+        bGrad.addColorStop(0, '#FFFFFF');
+        bGrad.addColorStop(0.28, heroHurt > 0.3 ? '#FDA4AF' : (meta.color || '#FDBA74'));
+        bGrad.addColorStop(1, '#4C1D95');
+        ctx.fillStyle = bGrad;
+        ctx.beginPath(); ctx.arc(0, -4, 22, 0, Math.PI * 2); ctx.fill();
+
+        // Hero Armor Chest Emblem
+        ctx.fillStyle = '#1E1B4B';
+        ctx.beginPath(); ctx.roundRect(-14, 10, 28, 13, 6); ctx.fill();
+        ctx.fillStyle = '#2EF29B';
+        ctx.beginPath(); ctx.arc(0, 16.5, 4, 0, Math.PI * 2); ctx.fill();
+
+        // Determined Eyes
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(-6, -9, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(8, -9, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(-5, -10.2, 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(9, -10.2, 1.3, 0, Math.PI * 2); ctx.fill();
+
+        // Floating Glowing Arcane Sword on right side!
+        ctx.save();
+        const swSwing = heroLunge > 0 ? (Math.sin(heroLunge * Math.PI) * 1.35) : (Math.sin(t * 4) * 0.1);
+        ctx.translate(24, 2);
+        ctx.rotate(-0.45 + swSwing);
+        ctx.shadowColor = '#2EF29B'; ctx.shadowBlur = 12;
+        ctx.fillStyle = '#2EF29B';
+        ctx.beginPath();
+        ctx.moveTo(0, -34); ctx.lineTo(6, -6); ctx.lineTo(0, 0); ctx.lineTo(-6, -6); ctx.closePath();
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#FFCD1F';
+        ctx.fillRect(-9, -4, 18, 4);
+        ctx.fillStyle = '#78350F';
+        ctx.fillRect(-2.5, 0, 5, 10);
+        ctx.restore();
+
+        // Active Shield Dome
+        if (spireState.heroShield > 0 || heroShieldFx > 0) {
+          const a = heroShieldFx > 0 ? 0.85 : (0.28 + Math.sin(t * 4) * 0.08);
+          ctx.strokeStyle = `rgba(56,189,248,${a.toFixed(2)})`;
+          ctx.fillStyle = `rgba(56,189,248,${(a * 0.22).toFixed(2)})`;
+          ctx.lineWidth = heroShieldFx > 0 ? 3.5 : 2;
+          ctx.beginPath(); ctx.arc(0, -2, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawMonster(ctx, x, y, t, biome) {
+        ctx.save();
+        const lungeX = -Math.sin(monsterLunge * Math.PI) * 75;
+        const hurtX = monsterHurt > 0 ? Math.sin(t * 60) * 8 * monsterHurt : 0;
+        const dieScale = monsterDie > 0 ? Math.max(0.01, 1 - monsterDie) : 1;
+        const bob = Math.sin(t * 3.1) * 5;
+        ctx.translate(x + lungeX + hurtX, y + bob);
+        ctx.scale(dieScale, dieScale);
+        if (monsterDie > 0) ctx.globalAlpha = Math.max(0, 1 - monsterDie);
+
+        // Floor shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.ellipse(0, 30, biome === 'void' ? 44 : 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+        const hitWhite = monsterHurt > 0.35;
+
+        if (biome === 'crystal') {
+          // FLOOR 1: CRYSTAL SLIME
+          const sq = 1 + Math.sin(t * 5) * 0.07;
+          ctx.scale(sq, 2 - sq);
+          const g = ctx.createRadialGradient(-8, -12, 4, 0, 0, 34);
+          g.addColorStop(0, hitWhite ? '#FFFFFF' : '#F3E8FF');
+          g.addColorStop(0.45, hitWhite ? '#FFFFFF' : '#A855F7');
+          g.addColorStop(1, '#4C1D95');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(-30, 22);
+          ctx.quadraticCurveTo(-32, -26, 0, -28);
+          ctx.quadraticCurveTo(32, -26, 30, 22);
+          ctx.closePath(); ctx.fill();
+          // Glowing inner crystal diamond
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(9, 2); ctx.lineTo(0, 14); ctx.lineTo(-9, 2); ctx.closePath(); ctx.fill();
+          // Angry cute eyes
+          ctx.fillStyle = '#0F172A';
+          ctx.beginPath(); ctx.arc(-10, -2, 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(10, -2, 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(-15, -9); ctx.lineTo(-5, -5); ctx.moveTo(15, -9); ctx.lineTo(5, -5); ctx.stroke();
+          // Crystal crown
+          ctx.fillStyle = '#FFCD1F';
+          ctx.beginPath(); ctx.moveTo(-12, -26); ctx.lineTo(-8, -38); ctx.lineTo(0, -30); ctx.lineTo(8, -38); ctx.lineTo(12, -26); ctx.closePath(); ctx.fill();
+
+        } else if (biome === 'venom') {
+          // FLOOR 2: SHADOW FANG BAT
+          const flap = Math.sin(t * 11) * 18;
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#064E3B';
+          ctx.strokeStyle = '#2EF29B'; ctx.lineWidth = 2;
+          // Left & Right articulated wings
+          ctx.beginPath();
+          ctx.moveTo(-10, -8); ctx.quadraticCurveTo(-42, -32 + flap, -52, -4 + flap); ctx.quadraticCurveTo(-34, 8 + flap * 0.4, -12, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(10, -8); ctx.quadraticCurveTo(42, -32 + flap, 52, -4 + flap); ctx.quadraticCurveTo(34, 8 + flap * 0.4, 12, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Body
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#1E1B4B';
+          ctx.beginPath(); ctx.ellipse(0, -2, 18, 22, 0, 0, Math.PI * 2); ctx.fill();
+          // Pointy ears
+          ctx.beginPath(); ctx.moveTo(-14, -18); ctx.lineTo(-18, -36); ctx.lineTo(-4, -22); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(14, -18); ctx.lineTo(18, -36); ctx.lineTo(4, -22); ctx.fill();
+          // Glowing crimson eyes + fangs
+          ctx.fillStyle = '#F43F5E';
+          ctx.beginPath(); ctx.arc(-6, -8, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(6, -8, 3.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.moveTo(-6, 2); ctx.lineTo(-4, 9); ctx.lineTo(-2, 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(6, 2); ctx.lineTo(4, 9); ctx.lineTo(2, 2); ctx.fill();
+
+        } else if (biome === 'magma') {
+          // FLOOR 3: MAGMA GOLEM
+          // Floating rocky fists
+          const fBob = Math.sin(t * 4.5) * 6;
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#27272A';
+          ctx.strokeStyle = '#F97316'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.roundRect(-48, -8 + fBob, 18, 22, 6); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(30, -8 - fBob, 18, 22, 6); ctx.fill(); ctx.stroke();
+          // Hulking torso
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#18181B';
+          ctx.beginPath();
+          ctx.moveTo(-26, -32); ctx.lineTo(26, -32); ctx.lineTo(32, 6); ctx.lineTo(18, 26); ctx.lineTo(-18, 26); ctx.lineTo(-32, 6); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          // Glowing molten core
+          const cg = ctx.createRadialGradient(0, -2, 2, 0, -2, 16);
+          cg.addColorStop(0, '#FEF08A'); cg.addColorStop(0.5, '#F97316'); cg.addColorStop(1, 'rgba(234,88,12,0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath(); ctx.arc(0, -2, 16, 0, Math.PI * 2); ctx.fill();
+          // Glowing eyes
+          ctx.fillStyle = '#FFCD1F';
+          ctx.fillRect(-13, -22, 9, 4.5);
+          ctx.fillRect(4, -22, 9, 4.5);
+
+        } else if (biome === 'glacier') {
+          // FLOOR 4: FROST LICH
+          // Orbiting ice shards
+          for (let s = 0; s < 4; s++) {
+            const a = t * 2.6 + (Math.PI * 2 * s) / 4;
+            const sx = Math.cos(a) * 38, sy = Math.sin(a) * 14 - 8;
+            ctx.fillStyle = '#67E8F9';
+            ctx.beginPath(); ctx.moveTo(sx, sy - 8); ctx.lineTo(sx + 4, sy); ctx.lineTo(sx, sy + 8); ctx.lineTo(sx - 4, sy); ctx.closePath(); ctx.fill();
+          }
+          // Levitating icy cloak
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#0C4A6E';
+          ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(24, 24); ctx.lineTo(8, 16); ctx.lineTo(0, 26); ctx.lineTo(-8, 16); ctx.lineTo(-24, 24); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2; ctx.stroke();
+          // Hood + glowing cyan eyes
+          ctx.fillStyle = '#082F49';
+          ctx.beginPath(); ctx.arc(0, -18, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#67E8F9';
+          ctx.beginPath(); ctx.arc(-5, -18, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(5, -18, 3, 0, Math.PI * 2); ctx.fill();
+          // Frost staff
+          ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-26, -34); ctx.lineTo(-22, 22); ctx.stroke();
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath(); ctx.arc(-26, -36, 7, 0, Math.PI * 2); ctx.fill();
+
+        } else {
+          // FLOOR 5 BOSS: VOID DRAGON (HẮC LONG HƯ KHÔNG)
+          const flap = Math.sin(t * 7.2) * 20;
+          // Massive articulated dragon wings
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#3B0764';
+          ctx.strokeStyle = '#FFCD1F'; ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(-12, -16); ctx.quadraticCurveTo(-56, -54 + flap, -72, -12 + flap); ctx.quadraticCurveTo(-44, 6 + flap * 0.4, -14, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(12, -16); ctx.quadraticCurveTo(56, -54 + flap, 72, -12 + flap); ctx.quadraticCurveTo(44, 6 + flap * 0.4, 14, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+          // Dragon torso + golden chest armor plates
+          const dg = ctx.createRadialGradient(-4, -10, 4, 0, 0, 36);
+          dg.addColorStop(0, hitWhite ? '#FFFFFF' : '#581C87');
+          dg.addColorStop(1, '#0F0524');
+          ctx.fillStyle = dg;
+          ctx.beginPath(); ctx.ellipse(0, 0, 26, 30, 0, 0, Math.PI * 2); ctx.fill();
+
+          // Pulsing plasma dragon core
+          const pr = 9 + Math.sin(t * 6) * 2.5;
+          ctx.fillStyle = '#F43F5E';
+          ctx.beginPath(); ctx.arc(0, 4, pr, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FEF08A';
+          ctx.beginPath(); ctx.arc(0, 4, pr * 0.5, 0, Math.PI * 2); ctx.fill();
+
+          // Dragon head + curved golden horns
+          ctx.fillStyle = hitWhite ? '#FFFFFF' : '#1E1B4B';
+          ctx.beginPath(); ctx.arc(0, -24, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFCD1F'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-10, -36); ctx.quadraticCurveTo(-24, -52, -16, -58); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(10, -36); ctx.quadraticCurveTo(24, -52, 16, -58); ctx.stroke();
+
+          // Glowing golden-red dragon eyes
+          ctx.fillStyle = '#FFCD1F';
+          ctx.beginPath(); ctx.moveTo(-12, -28); ctx.lineTo(-3, -24); ctx.lineTo(-10, -21); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(12, -28); ctx.lineTo(3, -24); ctx.lineTo(10, -21); ctx.closePath(); ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawHpBar(ctx, x, y, w, h, cur, ghost, max, fillCol, label, subText, shieldVal) {
+        ctx.save();
+        // Label row
+        ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, x, y - 7);
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.textAlign = 'right';
+        ctx.fillText(subText, x + w, y - 7);
+
+        // Bar frame
+        ctx.fillStyle = 'rgba(2,6,23,0.75)';
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+        const gPct = Math.max(0, Math.min(1, ghost / Math.max(1, max)));
+        const cPct = Math.max(0, Math.min(1, cur / Math.max(1, max)));
+
+        // Ghost delayed damage bar (white/amber)
+        if (gPct > cPct) {
+          ctx.fillStyle = 'rgba(254,240,138,0.85)';
+          ctx.beginPath(); ctx.roundRect(x + 1.5, y + 1.5, Math.max(0, (w - 3) * gPct), h - 3, 4.5); ctx.fill();
+        }
+        // Actual HP bar
+        ctx.fillStyle = fillCol;
+        ctx.beginPath(); ctx.roundRect(x + 1.5, y + 1.5, Math.max(0, (w - 3) * cPct), h - 3, 4.5); ctx.fill();
+
+        // Shield overlay strip on bottom edge of Hero bar
+        if (shieldVal && shieldVal > 0) {
+          const sPct = Math.min(1, shieldVal / Math.max(1, max));
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath(); ctx.roundRect(x + 1.5, y + h - 4, Math.max(8, (w - 3) * sPct), 3, 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function renderFrame(ts) {
+        if (!canvas || !document.body.contains(canvas)) {
+          stop();
+          return;
+        }
+        const rawDt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 0.016;
+        lastTs = ts;
+
+        // 45ms Hitstop freeze-frame on heavy crits for maximum tactile punch!
+        if (hitstopTimer > 0) {
+          hitstopTimer = Math.max(0, hitstopTimer - rawDt);
+          rafId = requestAnimationFrame(renderFrame);
+          return;
+        }
+        const dt = rawDt;
+        elapsed += dt;
+
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(300, Math.round(rect.width));
+        const H = Math.max(240, Math.round(rect.height));
+        if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+        }
+
+        const fCfg = getSpireFloorCfg(spireState.floor || 1);
+        if (curBiome !== fCfg.biome) initAmbient(fCfg.biome);
+
+        // Decay combat timers
+        if (shakeAmp > 0) shakeAmp = Math.max(0, shakeAmp - dt * 42);
+        if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 3.2);
+        if (heroLunge > 0) heroLunge = Math.max(0, heroLunge - dt * 3.1);
+        if (heroHurt > 0) heroHurt = Math.max(0, heroHurt - dt * 2.6);
+        if (heroShieldFx > 0) heroShieldFx = Math.max(0, heroShieldFx - dt * 2.4);
+        if (monsterLunge > 0) monsterLunge = Math.max(0, monsterLunge - dt * 3.0);
+        if (monsterHurt > 0) monsterHurt = Math.max(0, monsterHurt - dt * 2.8);
+        if (monsterDie > 0) monsterDie = Math.min(1, monsterDie + dt * 1.9);
+        if (bannerLife > 0) bannerLife = Math.max(0, bannerLife - dt * 0.65);
+
+        // Smooth HP interpolation
+        dispHeroHp += (spireState.heroHp - dispHeroHp) * Math.min(1, dt * 12);
+        ghostHeroHp += (spireState.heroHp - ghostHeroHp) * Math.min(1, dt * 2.8);
+        dispMonHp += (spireState.monsterHp - dispMonHp) * Math.min(1, dt * 12);
+        ghostMonHp += (spireState.monsterHp - ghostMonHp) * Math.min(1, dt * 2.6);
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Screen shake transform
+        if (shakeAmp > 0.2) {
+          ctx.translate((Math.random() - 0.5) * shakeAmp * 2, (Math.random() - 0.5) * shakeAmp * 2);
+        }
+
+        // 1. Biome Background
+        drawDungeonBiome(ctx, W, H, elapsed, fCfg.biome);
+
+        const heroX = W * 0.24, heroY = H * 0.65;
+        const monX = W * 0.74,  monY = H * 0.60;
+
+        // 2. Hero & Monster
+        drawHero(ctx, heroX, heroY, elapsed);
+        drawMonster(ctx, monX, monY, elapsed, fCfg.biome);
+
+        // 3. Slash Arcs
+        for (let i = slashes.length - 1; i >= 0; i--) {
+          const sl = slashes[i];
+          sl.life -= dt * 3.2;
+          if (sl.life <= 0) { slashes.splice(i, 1); continue; }
+          ctx.save();
+          ctx.translate(sl.nx * W, sl.ny * H);
+          ctx.rotate(sl.rot);
+          ctx.globalAlpha = Math.max(0, sl.life);
+          ctx.strokeStyle = sl.color;
+          ctx.lineWidth = sl.w * sl.life;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(0, 0, sl.r, -Math.PI * 0.65, Math.PI * 0.35);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 4. Sky Lightning Bolts
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          const b = bolts[i];
+          b.life -= dt * 3.0;
+          if (b.life <= 0) { bolts.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.life);
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 4.5 * b.life;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          b.segs.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x * W, pt.y * H) : ctx.lineTo(pt.x * W, pt.y * H));
+          ctx.stroke();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.8 * b.life;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 5. Burst Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt * p.decay;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          p.ox += p.vx * dt;
+          p.oy += p.vy * dt;
+          p.vy += 240 * dt;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.nx * W + p.ox, p.ny * H + p.oy, p.r * p.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // 6. Floating Damage / Crit Numbers
+        for (let i = floatNums.length - 1; i >= 0; i--) {
+          const fn = floatNums[i];
+          fn.life -= dt * 1.05;
+          fn.oy -= dt * 44;
+          if (fn.life <= 0) { floatNums.splice(i, 1); continue; }
+          const popScale = fn.life > 0.8 ? (1 + (1 - fn.life) * 2.2) : 1;
+          ctx.save();
+          ctx.translate(fn.nx * W, fn.ny * H + fn.oy);
+          ctx.scale(popScale, popScale);
+          ctx.globalAlpha = Math.max(0, Math.min(1, fn.life * 1.4));
+          ctx.font = `900 ${fn.size}px "Plus Jakarta Sans", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#09051A';
+          ctx.strokeText(fn.text, 0, 0);
+          ctx.fillStyle = fn.color;
+          ctx.fillText(fn.text, 0, 0);
+          ctx.restore();
+        }
+
+        // 7. Screen Flash Overlay (Crit / Boss hit)
+        if (flashAlpha > 0.01) {
+          ctx.fillStyle = flashColor;
+          ctx.globalAlpha = flashAlpha;
+          ctx.fillRect(0, 0, W, H);
+          ctx.globalAlpha = 1;
+        }
+
+        // 8. Top RPG Dual HP Bars + Speed Bonus Gauge
+        const barW = Math.min(210, W * 0.38);
+        const heroLabel = (typeof getDisplayNickname === 'function' ? getDisplayNickname() : 'Anh Hùng') + (spireState.heroShield > 0 ? ` (+${spireState.heroShield} Giáp)` : '');
+        drawHpBar(ctx, 14, 28, barW, 13, dispHeroHp, ghostHeroHp, spireState.heroMaxHp, '#2EF29B', heroLabel, `${Math.ceil(spireState.heroHp)}/${spireState.heroMaxHp} HP`, spireState.heroShield);
+        drawHpBar(ctx, W - barW - 14, 28, barW, 13, dispMonHp, ghostMonHp, spireState.monsterMaxHp, fCfg.isBoss ? '#FFCD1F' : '#F43F5E', fCfg.monsterName, `${Math.ceil(spireState.monsterHp)}/${spireState.monsterMaxHp} HP`, 0);
+
+        // Live Speed Bonus Countdown Bar (Center Top) when question is active & unanswered
+        if (!spireState.answered && spireState.qStartTime > 0 && spireState.historyIdx === spireState.history.length - 1) {
+          const dCfg = SPIRE_DIFFICULTIES[spireState.difficulty] || SPIRE_DIFFICULTIES.warrior;
+          const elapsedQ = (performance.now() - spireState.qStartTime) * 0.001;
+          const effWin = dCfg.speedWin + (hasSpireRelic('chrono_glass') ? 2.2 : 0);
+          const rem = Math.max(0, 1 - elapsedQ / effWin);
+          const sw = Math.min(130, W * 0.22);
+          const sx = (W - sw) * 0.5;
+          ctx.fillStyle = 'rgba(2,6,23,0.65)';
+          ctx.beginPath(); ctx.roundRect(sx, 14, sw, 18, 9); ctx.fill();
+          ctx.fillStyle = rem > 0 ? '#38BDF8' : '#64748B';
+          ctx.beginPath(); ctx.roundRect(sx + 2, 16, Math.max(0, (sw - 4) * rem), 14, 7); ctx.fill();
+          ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.fillText(rem > 0 ? 'SIÊU TỐC +35%' : 'HẾT SIÊU TỐC', W * 0.5, 26.5);
+        }
+
+        // 9. Dramatic Floor Banner Overlay
+        if (bannerLife > 0.01) {
+          const a = Math.min(1, bannerLife * 2.2);
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.fillStyle = 'rgba(9,5,26,0.78)';
+          ctx.fillRect(0, H * 0.36, W, 58);
+          ctx.strokeStyle = fCfg.accent; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(0, H * 0.36); ctx.lineTo(W, H * 0.36); ctx.moveTo(0, H * 0.36 + 58); ctx.lineTo(W, H * 0.36 + 58); ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.font = '900 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = fCfg.accent;
+          ctx.fillText(bannerText, W * 0.5, H * 0.36 + 26);
+          ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillText(bannerSub, W * 0.5, H * 0.36 + 45);
+          ctx.restore();
+        }
+
+        ctx.restore();
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function stop() {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        lastTs = 0;
+      }
+
+      return {
+        resetForFloor(fCfg) {
+          monsterDie = 0;
+          dispHeroHp = spireState.heroHp;
+          ghostHeroHp = spireState.heroHp;
+          dispMonHp = spireState.monsterHp;
+          ghostMonHp = spireState.monsterHp;
+          particles = []; slashes = []; bolts = []; floatNums = [];
+          initAmbient(fCfg.biome);
+          bannerText = fCfg.isBoss ? `TRÙM CUỐI · ${fCfg.monsterName.toUpperCase()}` : `TẦNG ${fCfg.floor} · ${fCfg.zone.toUpperCase()}`;
+          bannerSub = fCfg.isBoss ? 'Đánh bại Hắc Long để chinh phục Hầm Ngục!' : `Đối thủ: ${fCfg.monsterName} (${spireState.monsterMaxHp} HP)`;
+          bannerLife = 1.5;
+        },
+        triggerHeroAttack(dmg, isCrit, isSpeed, isLightning, healAmt) {
+          heroLunge = 1.0;
+          monsterHurt = 1.0;
+          shakeAmp = isCrit ? 15 : (isLightning ? 11 : 6.5);
+          if (isCrit) {
+            hitstopTimer = 0.045;
+            flashColor = '#FFCD1F';
+            flashAlpha = 0.24;
+          }
+          slashes.push({ nx: 0.72, ny: 0.58, r: isCrit ? 52 : 36, w: isCrit ? 11 : 7, rot: -0.4, life: 1.0, color: isCrit ? '#FFCD1F' : (isSpeed ? '#38BDF8' : '#2EF29B') });
+          if (isCrit) {
+            slashes.push({ nx: 0.74, ny: 0.60, r: 44, w: 8, rot: 1.2, life: 1.0, color: '#FFFFFF' });
+          }
+          if (isLightning) {
+            spawnLightningBolt(0.74, 0.02, 0.74, 0.60, '#38BDF8');
+            spawnLightningBolt(0.70, 0.05, 0.75, 0.62, '#C084FC');
+          }
+          spawnParticles(0.74, 0.58, isCrit ? 34 : 18, isCrit ? ['#FFCD1F', '#F97316', '#FFFFFF', '#F43F5E'] : ['#2EF29B', '#38BDF8', '#FFFFFF', '#C084FC'], isCrit ? 220 : 155);
+          floatNums.push({
+            nx: 0.74, ny: 0.44, oy: 0,
+            text: isCrit ? `CRIT! -${dmg}` : `-${dmg}`,
+            size: isCrit ? 24 : 18,
+            color: isCrit ? '#FFCD1F' : (isSpeed ? '#38BDF8' : '#2EF29B'),
+            life: 1.15
+          });
+          if (isSpeed) {
+            floatNums.push({ nx: 0.74, ny: 0.34, oy: 0, text: 'SIÊU TỐC!', size: 13, color: '#67E8F9', life: 1.0 });
+          }
+          if (isLightning) {
+            floatNums.push({ nx: 0.74, ny: 0.26, oy: 0, text: 'SÉT LIÊN HOÀN!', size: 13, color: '#C084FC', life: 1.05 });
+          }
+          if (healAmt > 0) {
+            floatNums.push({ nx: 0.24, ny: 0.44, oy: 0, text: `+${healAmt} HP`, size: 15, color: '#2EF29B', life: 1.0 });
+          }
+        },
+        triggerMonsterAttack(dmgTaken, blockedAmt) {
+          monsterLunge = 1.0;
+          if (dmgTaken > 0) {
+            heroHurt = 1.0;
+            shakeAmp = 10;
+            flashColor = '#F43F5E';
+            flashAlpha = 0.22;
+            spawnParticles(0.24, 0.62, 18, ['#F43F5E', '#FB7185', '#F97316'], 150);
+            floatNums.push({ nx: 0.24, ny: 0.46, oy: 0, text: `-${dmgTaken} HP`, size: 19, color: '#FB7185', life: 1.1 });
+          }
+          if (blockedAmt > 0) {
+            heroShieldFx = 1.0;
+            spawnParticles(0.24, 0.62, 14, ['#38BDF8', '#BAE6FD', '#FFFFFF'], 135);
+            floatNums.push({ nx: 0.24, ny: 0.36, oy: 0, text: `CHẶN ${blockedAmt}`, size: 14, color: '#38BDF8', life: 1.05 });
+          }
+        },
+        triggerMonsterDefeat() {
+          monsterDie = 0.02;
+          shakeAmp = 14;
+          flashColor = '#2EF29B';
+          flashAlpha = 0.20;
+          spawnParticles(0.74, 0.58, 42, ['#FFCD1F', '#2EF29B', '#38BDF8', '#C084FC', '#FFFFFF'], 240);
+        },
+        mount() {
+          const el = document.getElementById('spire-battle-canvas');
+          if (!el) return;
+          canvas = el;
+          const fCfg = getSpireFloorCfg(spireState.floor || 1);
+          if (!ambient.length || curBiome !== fCfg.biome) initAmbient(fCfg.biome);
+          if (!rafId) {
+            lastTs = 0;
+            rafId = requestAnimationFrame(renderFrame);
+          }
+        },
+        stop
+      };
+    })();
+
+    function clearSpireAutoNext() {
+      if (spireState.autoNextTimer) {
+        clearTimeout(spireState.autoNextTimer);
+        spireState.autoNextTimer = null;
+      }
+    }
+
+    function getSpirePool() {
+      const topics = spireState.selectedTopics.length ? spireState.selectedTopics : ['education'];
+      return VOCAB.filter(w => topics.includes(w.topic));
+    }
+
+    function syncSpireFromHistory() {
+      const snap = spireState.history[spireState.historyIdx];
+      if (!snap) return;
+      spireState.currentItem = snap.item;
+      spireState.options = snap.options;
+      spireState.answered = snap.answered;
+      spireState.pickedId = snap.pickedId;
+      spireState.lastCorrect = snap.lastCorrect;
+      spireState.statusBanner = snap.statusBanner;
+    }
+
+    function prepareNextSpireQuestion() {
+      clearSpireAutoNext();
+      if (!spireState.queue.length) {
+        const unlearned = spireState.pool.filter(w => !state.learned.has(w.id)).sort(() => Math.random() - 0.5);
+        const learned = spireState.pool.filter(w => state.learned.has(w.id)).sort(() => Math.random() - 0.5);
+        [...unlearned, ...learned].forEach(w => spireState.queue.push({ wordObj: w, isCursed: false }));
+      }
+      const item = spireState.queue.shift();
+      const qType = spireState.mode === 'mixed'
+        ? (Math.random() < 0.30 ? 'audio2vi' : (Math.random() < 0.5 ? 'vi2en' : 'en2vi'))
+        : spireState.mode;
+      item.qType = qType;
+      const w = item.wordObj;
+      const distractors = spireState.pool.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [w, ...distractors].sort(() => Math.random() - 0.5).map(x => ({
+        id: x.id,
+        label: qType === 'vi2en' ? x.word : x.vi,
+        isCorrect: x.id === w.id,
+        eliminated: false
+      }));
+      if (hasSpireRelic('oracle_eye')) {
+        const wrongs = opts.filter(o => !o.isCorrect);
+        if (wrongs.length) wrongs[Math.floor(Math.random() * wrongs.length)].eliminated = true;
+      }
+      const snap = { item, options: opts, answered: false, pickedId: null, lastCorrect: false, statusBanner: '' };
+      spireState.history.push(snap);
+      spireState.historyIdx = spireState.history.length - 1;
+      spireState.qStartTime = performance.now();
+      syncSpireFromHistory();
+
+      if (qType === 'audio2vi') {
+        setTimeout(() => { try { speakText(w.word, null, null, w); } catch (e) {} }, 140);
+      }
+    }
+
+    function setupSpireFloor(floorNum) {
+      const dCfg = SPIRE_DIFFICULTIES[spireState.difficulty] || SPIRE_DIFFICULTIES.warrior;
+      const fCfg = getSpireFloorCfg(floorNum);
+      spireState.floor = floorNum;
+      spireState.monsterMaxHp = Math.round(fCfg.hp * dCfg.enemyHpMul);
+      spireState.monsterHp = spireState.monsterMaxHp;
+      const baseShield = hasSpireRelic('crystal_aegis') ? 30 : 15;
+      spireState.heroShield = Math.max(spireState.heroShield, baseShield);
+      spireCanvasEngine.resetForFloor(fCfg);
+      if (fCfg.isBoss) spireSfx.bossRoar();
+    }
+
+    function startSpireGame() {
+      clearSpireAutoNext();
+      const pool = getSpirePool();
+      if (pool.length < 4) {
+        showToast('Cần ít nhất 4 từ vựng để vào KaDoc Spire! Hãy chọn thêm chủ đề.');
+        return;
+      }
+      const dCfg = SPIRE_DIFFICULTIES[spireState.difficulty] || SPIRE_DIFFICULTIES.warrior;
+      spireState.pool = pool;
+      spireState.queue = [];
+      spireState.history = [];
+      spireState.historyIdx = -1;
+      spireState.heroMaxHp = dCfg.heroHp;
+      spireState.heroHp = dCfg.heroHp;
+      spireState.heroShield = 15;
+      spireState.score = 0;
+      spireState.gold = 0;
+      spireState.combo = 0;
+      spireState.maxCombo = 0;
+      spireState.bestCrit = 0;
+      spireState.attempts = 0;
+      spireState.correctCount = 0;
+      spireState.speedHits = 0;
+      spireState.critHits = 0;
+      spireState.relics = [];
+      spireState.relicChoices = [];
+      spireState.phoenixUsed = false;
+      spireState.endlessMode = false;
+      spireState.bossCleared = false;
+      spireState.cursesBroken = 0;
+      spireState.cursedWords = [];
+      spireState.won = false;
+      spireState.isNewRecord = false;
+
+      matchState.screen = 'hub';
+      blastState.screen = 'hub';
+      peakState.screen = 'hub';
+      spireState.screen = 'play';
+      setupSpireFloor(1);
+      prepareNextSpireQuestion();
+      render();
+    }
+
+    function goSpirePrev() {
+      clearSpireAutoNext();
+      if (spireState.historyIdx <= 0) return;
+      spireState.historyIdx--;
+      syncSpireFromHistory();
+      render();
+    }
+
+    function goSpireNext() {
+      clearSpireAutoNext();
+      const latest = spireState.history.length - 1;
+      if (spireState.historyIdx < latest) {
+        spireState.historyIdx++;
+        syncSpireFromHistory();
+        render();
+        return;
+      }
+      const snap = spireState.history[latest];
+      if (!snap || !snap.answered || spireState.screen !== 'play') return;
+      prepareNextSpireQuestion();
+      render();
+    }
+
+    function goSpireToCurrent() {
+      clearSpireAutoNext();
+      if (!spireState.history.length) return;
+      spireState.historyIdx = spireState.history.length - 1;
+      syncSpireFromHistory();
+      render();
+    }
+
+    function saveSpireRecord(won) {
+      const prev = state.spireBest || { bestFloor: 0, bestScore: 0, bestCrit: 0, clears: 0 };
+      const isRec = spireState.score > (prev.bestScore || 0);
+      state.spireBest = {
+        bestFloor: Math.max(prev.bestFloor || 0, spireState.floor),
+        bestScore: Math.max(prev.bestScore || 0, spireState.score),
+        bestCrit: Math.max(prev.bestCrit || 0, spireState.bestCrit),
+        clears: (prev.clears || 0) + (won ? 1 : 0)
+      };
+      spireState.isNewRecord = isRec;
+      saveState();
+    }
+
+    function answerSpireOption(optId) {
+      if (spireState.screen !== 'play' || spireState.answered || spireState.historyIdx !== spireState.history.length - 1) return;
+      const opt = spireState.options.find(o => o.id === optId);
+      if (!opt || opt.eliminated) return;
+
+      const dCfg = SPIRE_DIFFICULTIES[spireState.difficulty] || SPIRE_DIFFICULTIES.warrior;
+      const fCfg = getSpireFloorCfg(spireState.floor);
+      const curW = spireState.currentItem.wordObj;
+      const wasCursed = !!spireState.currentItem.isCursed;
+
+      spireState.answered = true;
+      spireState.pickedId = optId;
+      spireState.attempts += 1;
+
+      if (opt.isCorrect) {
+        spireState.lastCorrect = true;
+        spireState.correctCount += 1;
+        spireState.combo += 1;
+        if (spireState.combo > spireState.maxCombo) spireState.maxCombo = spireState.combo;
+
+        const effSpeedWin = dCfg.speedWin + (hasSpireRelic('chrono_glass') ? 2.2 : 0);
+        const elapsedSec = (performance.now() - spireState.qStartTime) * 0.001;
+        const isSpeed = elapsedSec <= effSpeedWin;
+        const isLightning = (spireState.combo > 0 && spireState.combo % 3 === 0);
+        const isExecute = hasSpireRelic('reaper_scythe') && (spireState.monsterHp / Math.max(1, spireState.monsterMaxHp)) <= 0.35;
+        const critChance = 0.22 + Math.min(spireState.combo, 5) * 0.03 + (hasSpireRelic('crit_dice') ? 0.28 : 0);
+        const isCrit = isExecute || (Math.random() < critChance);
+
+        const comboStepDmg = hasSpireRelic('combo_ring') ? 28 : 14;
+        let dmg = 72 + Math.min(spireState.combo - 1, 10) * comboStepDmg;
+        if (isSpeed) { dmg = Math.round(dmg * (hasSpireRelic('vamp_fang') ? 1.65 : 1.35)); spireState.speedHits += 1; }
+        if (isLightning) { dmg = Math.round(dmg * (hasSpireRelic('storm_blade') ? 3.0 : 1.45)); }
+        if (wasCursed) { dmg = Math.round(dmg * (hasSpireRelic('curse_breaker') ? 2.4 : 1.45)); spireState.cursesBroken += 1; }
+        if (isCrit) { dmg = Math.round(dmg * (isExecute ? 2.2 : (hasSpireRelic('crit_dice') ? 2.6 : 1.85))); spireState.critHits += 1; }
+        if (hasSpireRelic('blood_pact')) { dmg = Math.round(dmg * 2.0); }
+        if (dmg > spireState.bestCrit) spireState.bestCrit = dmg;
+
+        let healAmt = 0;
+        if (isSpeed) healAmt += hasSpireRelic('vamp_fang') ? 15 : 8;
+        if (wasCursed) healAmt += hasSpireRelic('curse_breaker') ? 22 : 10;
+        if (healAmt > 0) spireState.heroHp = Math.min(spireState.heroMaxHp, spireState.heroHp + healAmt);
+        if (hasSpireRelic('crystal_aegis')) spireState.heroShield = Math.min(80, spireState.heroShield + 4);
+
+        spireState.monsterHp = Math.max(0, spireState.monsterHp - dmg);
+        const endlessMul = spireState.endlessMode ? 2.0 : 1.0;
+        const midasScoreMul = hasSpireRelic('midas_coin') ? 1.35 : 1.0;
+        const midasGoldMul = hasSpireRelic('midas_coin') ? 1.6 : 1.0;
+        const pts = Math.round(dmg * dCfg.scoreMul * endlessMul * midasScoreMul);
+        spireState.score += pts;
+        spireState.gold += Math.round((12 + (isSpeed ? 6 : 0) + (isCrit ? 10 : 0)) * midasGoldMul);
+
+        if (wasCursed) spireSfx.curseBreak();
+        else if (isCrit) spireSfx.crit();
+        else if (isLightning) spireSfx.lightning();
+        else spireSfx.slash();
+        if (healAmt > 0) setTimeout(() => spireSfx.heal(), 130);
+        spireCanvasEngine.triggerHeroAttack(dmg, isCrit, isSpeed, isLightning, healAmt);
+        try { speakText(curW.word, null, null, curW); } catch (e) {}
+
+        const tags = [];
+        if (wasCursed) tags.push('PHÁ NGUYỀN');
+        if (isExecute) tags.push('KẾT LIỄU');
+        else if (isCrit) tags.push('CHÍ MẠNG');
+        if (isSpeed) tags.push('SIÊU TỐC');
+        if (isLightning) tags.push('SÉT LIÊN HOÀN');
+        spireState.statusBanner = `${tags.length ? tags.join(' · ') + '! ' : 'Đòn chuẩn xác! '}Gây ${dmg} sát thương (+${pts} điểm)${healAmt ? ` · Hồi +${healAmt} HP` : ''}`;
+
+        const snap = spireState.history[spireState.historyIdx];
+        if (snap) {
+          snap.answered = true; snap.pickedId = optId; snap.lastCorrect = true; snap.statusBanner = spireState.statusBanner;
+        }
+
+        // Check Monster Defeated!
+        if (spireState.monsterHp <= 0) {
+          spireCanvasEngine.triggerMonsterDefeat();
+          if (spireState.floor === 5 && !spireState.endlessMode) {
+            spireState.bossCleared = true;
+            spireState.gold += 60;
+            spireSfx.victory();
+            launchVictoryConfetti();
+            spireState.statusBanner = `HẠ GỤC HẮC LONG HƯ KHÔNG! Chuẩn bị chọn: Chốt kho báu hay Liều vào Tầng Vô Tận!`;
+            if (snap) snap.statusBanner = spireState.statusBanner;
+            render();
+            clearSpireAutoNext();
+            spireState.autoNextTimer = setTimeout(() => {
+              if (spireState.screen === 'play') {
+                spireState.screen = 'choice';
+                render();
+              }
+            }, 1050);
+            return;
+          } else {
+            spireSfx.floorClear();
+            spireState.heroHp = Math.min(spireState.heroMaxHp, spireState.heroHp + 18);
+            spireState.gold += 20;
+            rollSpireRelicChoices();
+            spireState.statusBanner = `Hạ gục ${fCfg.monsterName}! Mở Rương chọn 1 trong 3 Thẻ Bổ Trợ...`;
+            if (snap) snap.statusBanner = spireState.statusBanner;
+            render();
+            clearSpireAutoNext();
+            spireState.autoNextTimer = setTimeout(() => {
+              if (spireState.screen === 'play') {
+                spireState.screen = 'chest';
+                render();
+              }
+            }, 1000);
+            return;
+          }
+        }
+
+        render();
+        clearSpireAutoNext();
+        const ansIdx = spireState.historyIdx;
+        spireState.autoNextTimer = setTimeout(() => {
+          if (spireState.screen === 'play' && spireState.historyIdx === ansIdx && spireState.monsterHp > 0) {
+            prepareNextSpireQuestion();
+            render();
+          }
+        }, 820);
+      } else {
+        spireState.lastCorrect = false;
+        spireState.combo = 0;
+        const rawAtk = Math.round(fCfg.atk * dCfg.enemyDmgMul);
+        const blocked = Math.min(spireState.heroShield, rawAtk);
+        spireState.heroShield -= blocked;
+        const hpLoss = Math.max(0, rawAtk - blocked);
+        spireState.heroHp = Math.max(0, spireState.heroHp - hpLoss);
+
+        // Phoenix Ash Auto-Revive!
+        if (spireState.heroHp <= 0 && hasSpireRelic('phoenix_ash') && !spireState.phoenixUsed) {
+          spireState.phoenixUsed = true;
+          spireState.heroHp = Math.max(25, Math.round(spireState.heroMaxHp * 0.55));
+          spireState.monsterHp = Math.max(1, spireState.monsterHp - 180);
+          spireSfx.phoenixRevive();
+          spireCanvasEngine.triggerHeroAttack(180, true, false, false, spireState.heroHp);
+          spireState.statusBanner = `LỬA PHƯỢNG HOÀNG HỒI SINH! Khôi phục ${spireState.heroHp} HP & thiêu cháy Quái 180 sát thương!`;
+        } else {
+          if (blocked > 0 && hpLoss === 0) spireSfx.shield();
+          else spireSfx.hit();
+          spireCanvasEngine.triggerMonsterAttack(hpLoss, blocked);
+          spireState.statusBanner = `${fCfg.monsterName} phản công! ${blocked > 0 ? `Giáp chặn ${blocked}, ` : ''}mất ${hpLoss} HP · Từ "${curW.word}" (${curW.vi}) bị gắn Lời Nguyền và sẽ quay lại sau 2 lượt!`;
+        }
+
+        // Re-queue missed word 2 turns later as CURSED!
+        const ins = Math.min(spireState.queue.length, 2);
+        spireState.queue.splice(ins, 0, { wordObj: curW, isCursed: true });
+
+        const snap = spireState.history[spireState.historyIdx];
+        if (snap) {
+          snap.answered = true; snap.pickedId = optId; snap.lastCorrect = false; snap.statusBanner = spireState.statusBanner;
+        }
+
+        if (spireState.heroHp <= 0) {
+          spireState.won = spireState.bossCleared;
+          saveSpireRecord(spireState.bossCleared);
+          spireSfx.defeat();
+          render();
+          clearSpireAutoNext();
+          spireState.autoNextTimer = setTimeout(() => {
+            if (spireState.screen === 'play') {
+              spireState.screen = 'end';
+              render();
+            }
+          }, 1050);
+          return;
+        }
+        render();
+      }
+    }
+
+    function renderSpireSetup() {
+      const readyTopics = TOPICS.filter(t => getWordsByTopic(t.id).length > 0);
+      const selectedTopics = spireState.selectedTopics.length ? spireState.selectedTopics : (readyTopics[0] ? [readyTopics[0].id] : []);
+      const pool = getSpirePool();
+      const best = state.spireBest || { bestFloor: 0, bestScore: 0, bestCrit: 0, clears: 0 };
+
+      return `
+        <section class="max-w-3xl mx-auto space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <button data-action="spire-back-hub" type="button" class="text-xs font-extrabold text-[#6D28D9] hover:underline mb-1">&larr; Quay lại Sảnh Trò chơi</button>
+              <h1 class="text-2xl font-extrabold text-[#160A33] dark-adapt">KaDoc Spire — Hầm Ngục Quái Vật</h1>
+            </div>
+            <button data-action="spire-toggle-sound" type="button"
+              class="px-3 py-2 rounded-xl bg-white border-2 border-[#EDE5FF] text-xs font-extrabold text-[#5B21B6]">
+              ${spireState.soundOn ? 'Âm RPG: BẬT' : 'Âm RPG: TẮT'}
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border-2 border-[#EDE5FF] p-5 sm:p-6 shadow-md space-y-5">
+            <!-- 5 Dungeon Floors Roadmap Preview -->
+            <div class="rounded-2xl bg-gradient-to-r from-[#120729] via-[#2B094A] to-[#4C0519] p-4 text-white">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FFCD1F] mb-2.5">Hành trình 5 Tầng Hầm Ngục</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                ${SPIRE_FLOORS.map(fl => `
+                  <div class="rounded-xl bg-white/10 border border-white/15 p-2 text-center">
+                    <div class="text-[10px] font-black" style="color:${fl.accent}">${fl.isBoss ? 'BOSS T5' : 'Tầng ' + fl.floor}</div>
+                    <div class="text-[11px] font-extrabold text-white mt-0.5 truncate">${fl.monsterName}</div>
+                    <div class="text-[10px] text-purple-200/80 truncate">${fl.zone}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 1. Multi-topic -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-extrabold text-[#5B21B6] uppercase tracking-wider">1. Chọn chủ đề chiến đấu</label>
+                <span class="text-xs font-bold text-[#5B5373]">${pool.length} từ sẵn sàng</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${readyTopics.map(t => {
+                  const active = selectedTopics.includes(t.id);
+                  const cnt = getWordsByTopic(t.id).length;
+                  return `
+                    <button data-action="spire-toggle-topic" data-topic="${escapeAttr(t.id)}" type="button"
+                      class="px-3.5 py-2 rounded-xl border-2 text-xs font-extrabold flex items-center gap-2 transition ${
+                        active ? 'bg-[#6D28D9] border-[#6D28D9] text-white shadow-sm' : 'bg-[#F7F5FF] border-[#EDE5FF] text-[#160A33] hover:border-[#C4B5FD]'
+                      }">
+                      <span>${escapeHtml(t.name)} (${escapeHtml(t.viName)})</span>
+                      <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-white text-[#6D28D9]'}">${cnt} từ</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 2. Difficulty -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-extrabold text-[#5B21B6] uppercase tracking-wider">2. Chọn độ khó chiến đấu</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                ${Object.values(SPIRE_DIFFICULTIES).map(d => `
+                  <button data-action="spire-set-diff" data-diff="${d.id}" type="button"
+                    class="p-3.5 rounded-2xl border-2 text-left transition ${spireState.difficulty === d.id ? 'bg-[#F3EEFF] border-[#6D28D9]' : 'bg-[#F9F8FF] border-[#EDE5FF] hover:border-[#C4B5FD]'}">
+                    <div class="text-sm font-extrabold text-[#160A33]">${d.name}</div>
+                    <div class="text-[11px] text-[#5B5373] mt-0.5">${d.sub}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 3. Question Mode -->
+            <div class="space-y-2">
+              <label class="block text-xs font-extrabold text-[#5B21B6] uppercase tracking-wider">3. Kiểu đòn tấn công từ vựng</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${[
+                  { id: 'mixed', label: 'Tổng hợp (Anh · Việt · Nghe)' },
+                  { id: 'vi2en', label: 'Nghĩa Việt → Từ Anh' },
+                  { id: 'audio2vi', label: 'Nghe phát âm → Nghĩa Việt' }
+                ].map(md => `
+                  <button data-action="spire-set-mode" data-mode="${md.id}" type="button"
+                    class="py-2.5 px-3 rounded-xl border-2 text-xs font-extrabold text-center transition ${
+                      spireState.mode === md.id ? 'bg-[#6D28D9] border-[#6D28D9] text-white' : 'bg-[#F7F5FF] border-[#EDE5FF] text-[#160A33]'
+                    }">${md.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#EDE5FF]">
+              <div class="text-xs font-semibold text-[#5B5373]">
+                Kỷ lục: <strong class="text-[#6D28D9]">Tầng ${best.bestFloor || 0}/5</strong> · Điểm: <strong class="text-[#6D28D9]">${best.bestScore || 0}</strong> · Crit max: <strong class="text-[#EC4899]">${best.bestCrit || 0}</strong>
+              </div>
+              <button data-action="spire-start-now" type="button"
+                class="btn-tactile w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#EC4899] hover:from-[#6D28D9] hover:to-[#DB2777] border-[#5B21B6] text-white font-extrabold text-sm shadow-lg">
+                Bước vào Hầm Ngục &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSpirePlay() {
+      const fCfg = getSpireFloorCfg(spireState.floor);
+      const item = spireState.currentItem;
+      const w = item ? item.wordObj : null;
+      const isReviewing = spireState.historyIdx < spireState.history.length - 1;
+      const canPrev = spireState.historyIdx > 0;
+      const canNext = isReviewing || (spireState.answered && spireState.monsterHp > 0 && spireState.heroHp > 0);
+
+      return `
+        <section class="max-w-3xl mx-auto rounded-3xl bg-gradient-to-br ${fCfg.arenaBg} p-4 sm:p-5 text-white shadow-2xl border border-purple-400/25 space-y-3.5">
+          <!-- Top Battle HUD -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-1.5 rounded-xl bg-white/12 border border-white/15 text-xs font-black" style="color:${fCfg.accent}">
+                ${spireState.endlessMode ? `Vô Tận T${spireState.floor} (x2 Điểm)` : `Tầng ${spireState.floor}/5 · ${fCfg.zone}`}
+              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-black text-[#34F5A5]">
+                Điểm: ${spireState.score}
+              </span>
+              ${spireState.combo >= 2 ? `<span class="px-2.5 py-1 rounded-xl bg-[#FFCD1F] text-[#160A33] text-xs font-black">Combo x${spireState.combo}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button data-action="spire-toggle-sound" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">${spireState.soundOn ? 'Âm: Bật' : 'Âm: Tắt'}</button>
+              <button data-action="spire-open-setup" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/80 text-xs font-bold">Thoát</button>
+            </div>
+          </div>
+
+          <!-- 60fps RPG Battle Stage Canvas -->
+          <div class="rounded-2xl bg-black/40 border border-white/15 relative overflow-hidden shadow-inner">
+            <canvas id="spire-battle-canvas" class="block w-full h-64 sm:h-[280px]"></canvas>
+            <div class="pointer-events-none absolute bottom-2 left-3 text-[10px] font-bold text-slate-300/80">
+              Phím tắt: 1–4 đánh nhanh · Space nghe lại · &larr;/&rarr; xem câu cũ
+            </div>
+            <div class="pointer-events-none absolute bottom-2 right-3 text-[10px] font-extrabold text-[#FFCD1F]">
+              Vàng: ${spireState.gold} · Crit: ${spireState.critHits}
+            </div>
+          </div>
+
+          <!-- Active Relics Synergy Bar -->
+          ${spireState.relics.length ? `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-200/80 mr-1">Thẻ Bổ Trợ (${spireState.relics.length}):</span>
+              ${spireState.relics.map(rid => {
+                const r = SPIRE_RELICS.find(x => x.id === rid);
+                if (!r) return '';
+                const rCls = r.rarity === 'legendary'
+                  ? 'bg-amber-400/20 border-amber-300/60 text-amber-200'
+                  : r.rarity === 'epic'
+                    ? 'bg-purple-500/25 border-purple-300/60 text-purple-100'
+                    : 'bg-emerald-500/20 border-emerald-300/50 text-emerald-200';
+                const usedTag = (r.id === 'phoenix_ash' && spireState.phoenixUsed) ? ' (Đã dùng)' : '';
+                return `<span title="${escapeAttr(r.desc)}" class="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${rCls}">${escapeHtml(r.name)}${usedTag}</span>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Question Combat Card with Side Arrows -->
+          ${w ? `
+            <div class="flex items-center gap-1.5 sm:gap-3">
+              <button data-action="spire-prev" type="button" ${canPrev ? '' : 'disabled'} title="Quay về câu trước"
+                class="w-9 h-12 sm:w-11 sm:h-14 rounded-2xl border flex items-center justify-center shrink-0 transition ${
+                  canPrev ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white shadow-lg active:scale-95' : 'bg-white/5 border-white/10 text-white/25 cursor-not-allowed'
+                }">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <div class="flex-1 min-w-0 rounded-2xl bg-white text-[#160A33] p-4 sm:p-5 space-y-3.5 shadow-xl">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center flex-wrap gap-2 mb-1">
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9]">
+                        ${item.qType === 'vi2en' ? 'Chọn từ tiếng Anh để tung đòn' : item.qType === 'audio2vi' ? 'Nghe phát âm & chọn nghĩa đúng' : 'Chọn nghĩa tiếng Việt để tấn công'}
+                      </span>
+                      ${item.isCursed ? `<span class="px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-300 text-[10px] font-black animate-pulse">BỊ NGUYỀN · PHÁ ĐỂ HỒI MÁU</span>` : ''}
+                      ${isReviewing ? `<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-black">Xem lại câu ${spireState.historyIdx + 1}</span>` : ''}
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-[#160A33]">
+                      ${item.qType === 'vi2en' ? escapeHtml(w.vi) : item.qType === 'audio2vi' ? (spireState.answered ? escapeHtml(w.word) : 'Bấm loa hoặc phím Space để nghe') : escapeHtml(w.word)}
+                    </div>
+                    ${(item.qType === 'en2vi' || spireState.answered) && w.ipaUS ? `<div class="text-xs font-semibold text-[#6D28D9] mt-0.5">${escapeHtml(w.ipaUS)} · ${escapeHtml(w.pos || '')}</div>` : ''}
+                  </div>
+                  <button data-action="spire-replay-audio" type="button" title="Nghe phát âm (Space)"
+                    class="w-11 h-11 rounded-2xl bg-[#F3EEFF] hover:bg-[#E4DAFF] text-[#6D28D9] flex items-center justify-center shrink-0 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${spireState.options.map((o, idx) => {
+                    let cls = 'bg-[#F7F5FF] hover:bg-[#EDE5FF] border-[#DDD6FE] text-[#160A33]';
+                    if (o.eliminated) {
+                      cls = 'bg-slate-100 border-slate-200 text-slate-300 line-through cursor-not-allowed opacity-45';
+                    } else if (spireState.answered) {
+                      if (o.isCorrect) cls = 'bg-emerald-500 border-emerald-600 text-white shadow-md';
+                      else if (o.id === spireState.pickedId) cls = 'bg-rose-500 border-rose-600 text-white';
+                      else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                    }
+                    return `
+                      <button data-action="spire-answer" data-opt="${escapeAttr(o.id)}" type="button" ${spireState.answered || o.eliminated ? 'disabled' : ''}
+                        class="p-3.5 rounded-2xl border-2 font-extrabold text-left flex items-center justify-between gap-2 transition ${cls}">
+                        <span class="text-sm">${escapeHtml(o.label)}</span>
+                        <span class="w-6 h-6 rounded-lg bg-black/10 text-[11px] font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${isReviewing ? `
+                  <div class="p-3 rounded-xl text-xs font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-purple-50 text-purple-900 border border-purple-200">
+                    <span>Đang xem lại câu ${spireState.historyIdx + 1}/${spireState.history.length}.</span>
+                    <button data-action="spire-jump-current" type="button"
+                      class="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-extrabold shrink-0 transition">
+                      Về trận đánh &rarr;
+                    </button>
+                  </div>
+                ` : (spireState.statusBanner ? `
+                  <div class="p-3 rounded-xl text-xs font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${spireState.lastCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}">
+                    <span>${escapeHtml(spireState.statusBanner)}</span>
+                    ${spireState.answered && !spireState.lastCorrect && spireState.heroHp > 0 ? `
+                      <button data-action="spire-next" type="button"
+                        class="px-4 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-extrabold shrink-0 transition">
+                        Đánh tiếp &rarr;
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : '')}
+              </div>
+
+              <button data-action="spire-next" type="button" ${canNext ? '' : 'disabled'} title="${isReviewing ? 'Tiến về câu hiện tại' : 'Lượt tiếp theo'}"
+                class="w-9 h-12 sm:w-11 sm:h-14 rounded-2xl border flex items-center justify-center shrink-0 transition ${
+                  canNext ? 'bg-white/15 hover:bg-white/25 border-white/25 text-white shadow-lg active:scale-95' : 'bg-white/5 border-white/10 text-white/25 cursor-not-allowed'
+                }">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+
+    function renderSpireChest() {
+      const canReroll = spireState.gold >= 15;
+      return `
+        <section class="max-w-3xl mx-auto rounded-3xl bg-gradient-to-br from-[#0D0521] via-[#240B4C] to-[#0F172A] p-5 sm:p-7 text-white shadow-2xl border border-amber-400/35 space-y-5 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-[#FFCD1F] text-[#160A33] text-[10px] font-black uppercase mb-1.5">Rương Kho Báu · Tầng ${spireState.floor} Hoàn Thành</span>
+              <h2 class="text-2xl font-extrabold">Chọn 1 Thẻ Bổ Trợ để cộng dồn sức mạnh!</h2>
+              <p class="text-xs text-purple-200/85 mt-0.5">HP hiện tại: <strong class="text-[#34F5A5]">${Math.ceil(spireState.heroHp)}/${spireState.heroMaxHp}</strong> · Vàng: <strong class="text-[#FFCD1F]">${spireState.gold}</strong> · Đang có ${spireState.relics.length} thẻ.</p>
+            </div>
+            <button data-action="spire-reroll-chest" type="button" ${canReroll ? '' : 'disabled'}
+              class="px-4 py-2.5 rounded-xl border text-xs font-extrabold shrink-0 transition ${
+                canReroll ? 'bg-amber-400/20 hover:bg-amber-400/35 border-amber-300/60 text-amber-200' : 'bg-white/5 border-white/10 text-white/35 cursor-not-allowed'
+              }">
+              Đổi 3 thẻ khác (15 Vàng)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            ${spireState.relicChoices.map(r => {
+              const borderCls = r.rarity === 'legendary'
+                ? 'from-[#451A03] via-[#78350F] to-[#451A03] border-[#FFCD1F] shadow-amber-500/20'
+                : r.rarity === 'epic'
+                  ? 'from-[#2E1065] via-[#5B21B6] to-[#1E1B4B] border-[#C084FC] shadow-purple-500/20'
+                  : 'from-[#064E3B] via-[#0F766E] to-[#0F172A] border-[#34F5A5] shadow-emerald-500/20';
+              const tagCls = r.rarity === 'legendary' ? 'bg-[#FFCD1F] text-[#160A33]' : r.rarity === 'epic' ? 'bg-[#C084FC] text-[#160A33]' : 'bg-[#2EF29B] text-[#160A33]';
+              return `
+                <button data-action="spire-pick-relic" data-relic="${escapeAttr(r.id)}" type="button"
+                  class="text-left rounded-2xl bg-gradient-to-br ${borderCls} border-2 p-4 flex flex-col justify-between gap-4 shadow-xl hover:-translate-y-1 transition group">
+                  <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${tagCls}">${r.tag}</span>
+                    <div class="text-base font-extrabold text-white group-hover:text-[#FFCD1F] transition">${escapeHtml(r.name)}</div>
+                    <p class="text-xs text-slate-200/90 leading-relaxed">${escapeHtml(r.desc)}</p>
+                  </div>
+                  <div class="pt-2 border-t border-white/15 text-xs font-black text-[#FFCD1F] flex items-center justify-between">
+                    <span>Trang bị thẻ này</span>
+                    <span>&rarr;</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSpireChoice() {
+      return `
+        <section class="max-w-2xl mx-auto rounded-3xl bg-gradient-to-br from-[#120729] via-[#3B0764] to-[#4C0519] p-6 sm:p-8 text-white text-center shadow-2xl border-2 border-[#FFCD1F]/50 space-y-5 animate-pop">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFCD1F] text-[#160A33] text-[11px] font-black uppercase">Đánh bại Trùm Cuối Hắc Long Hư Không!</span>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Chốt Kho Báu hay Liều vào Tầng Vô Tận?</h2>
+            <p class="text-purple-100/90 text-xs sm:text-sm mt-1.5">Bạn đang giữ <strong class="text-[#FFCD1F]">${spireState.score} điểm</strong>, <strong>${spireState.gold} Vàng</strong> và bộ <strong>${spireState.relics.length} Thẻ Bổ Trợ</strong> siêu mạnh.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+            <div class="rounded-2xl bg-emerald-950/60 border border-emerald-400/40 p-4 space-y-3">
+              <div class="text-sm font-extrabold text-[#34F5A5]">An toàn · Chốt Kho Báu</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Lưu toàn bộ điểm số, vàng và ghi nhận chiến thắng Hầm Ngục ngay bây giờ.</p>
+              <button data-action="spire-cashout" type="button"
+                class="btn-tactile w-full py-3 rounded-xl bg-[#2EF29B] hover:bg-[#1EE08A] border-[#10B981] text-[#160A33] font-extrabold text-xs">
+                Chốt thưởng &amp; Vinh danh
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-amber-950/50 border-2 border-[#FFCD1F]/70 p-4 space-y-3">
+              <div class="text-sm font-extrabold text-[#FFCD1F]">Mạo hiểm · Tầng Vô Tận (x2 Điểm!)</div>
+              <p class="text-xs text-slate-200 leading-relaxed">Hồi ngay +35 HP, mở thêm 1 Rương Thẻ Bổ Trợ và bước vào Tầng 6+ với điểm số nhân đôi x2!</p>
+              <button data-action="spire-enter-endless" type="button"
+                class="btn-tactile w-full py-3 rounded-xl bg-gradient-to-r from-[#FFCD1F] to-[#F97316] border-[#B45309] text-[#160A33] font-extrabold text-xs">
+                Liều tiến vào Tầng 6+ &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSpireEnd() {
+      const acc = spireState.attempts ? Math.round((spireState.correctCount / spireState.attempts) * 100) : 0;
+      return `
+        <section class="max-w-xl mx-auto rounded-3xl bg-gradient-to-br ${spireState.won ? 'from-[#1E1B4B] via-[#5B21B6] to-[#065F46]' : 'from-[#1F0914] via-[#450A0A] to-[#111827]'} p-6 sm:p-8 text-white text-center shadow-2xl border border-white/20 space-y-5 animate-pop">
+          <div class="inline-block px-3.5 py-1 rounded-full ${spireState.won ? 'bg-[#FFCD1F] text-[#160A33]' : 'bg-rose-500 text-white'} text-[11px] font-black uppercase">
+            ${spireState.won ? 'Chinh phục Hắc Long Hư Không!' : `Dừng chân tại Tầng ${spireState.floor}/5`}
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">${spireState.won ? 'Hầm Ngục Đã Bị Chinh Phục!' : 'Chiến Binh Gục Ngã — Phục Thù Ngay!'}</h2>
+            <p class="text-purple-100/85 text-xs sm:text-sm mt-1">
+              ${spireState.isNewRecord ? 'Kỷ lục điểm mới vừa được thiết lập! · ' : ''}Độ chính xác ${acc}% · ${spireState.speedHits} đòn Siêu Tốc · ${spireState.critHits} đòn Chí Mạng.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-2xl bg-white/12 border border-white/15 p-3">
+              <div class="text-[10px] font-bold uppercase text-purple-200">Tổng điểm</div>
+              <div class="text-xl font-extrabold text-[#FFCD1F] mt-0.5">${spireState.score}</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-white/15 p-3">
+              <div class="text-[10px] font-bold uppercase text-purple-200">Đòn mạnh nhất</div>
+              <div class="text-xl font-extrabold text-[#F472B6] mt-0.5">${spireState.bestCrit}</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-white/15 p-3">
+              <div class="text-[10px] font-bold uppercase text-purple-200">Combo max</div>
+              <div class="text-xl font-extrabold text-[#34F5A5] mt-0.5">x${spireState.maxCombo}</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-white/15 p-3">
+              <div class="text-[10px] font-bold uppercase text-purple-200">Vàng thu được</div>
+              <div class="text-xl font-extrabold text-white mt-0.5">${spireState.gold}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <button data-action="spire-start-now" type="button"
+              class="btn-tactile flex-1 py-3.5 rounded-2xl bg-[#FFCD1F] hover:bg-[#F59E0B] border-[#D97706] text-[#160A33] font-extrabold text-sm">
+              Vào Hầm Ngục ván mới
+            </button>
+            <button data-action="spire-open-setup" type="button"
+              class="px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition">
+              Đổi độ khó / Chủ đề
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
     // Main Render
     function render() {
       const main = document.getElementById('app-main');
@@ -7682,6 +9456,11 @@
         peakStageEngine.mount();
       } else {
         peakStageEngine.stop();
+      }
+      if (state.view === 'games' && spireState.screen === 'play') {
+        spireCanvasEngine.mount();
+      } else {
+        spireCanvasEngine.stop();
       }
 
       const matchSearchEl = document.getElementById('match-custom-search');
@@ -7884,6 +9663,12 @@
       }
       if (action === 'match-open-setup') {
         stopMatchTimer();
+        stopBlastLoop();
+        clearPeakAutoNext();
+        clearSpireAutoNext();
+        blastState.screen = 'hub';
+        peakState.screen = 'hub';
+        spireState.screen = 'hub';
         matchState.screen = 'setup';
         render();
         return;
@@ -7957,8 +9742,13 @@
         return;
       }
       if (action === 'blast-open-setup') {
+        stopMatchTimer();
         stopBlastLoop();
+        clearPeakAutoNext();
+        clearSpireAutoNext();
         matchState.screen = 'hub';
+        peakState.screen = 'hub';
+        spireState.screen = 'hub';
         blastState.screen = 'setup';
         render();
         return;
@@ -8018,10 +9808,114 @@
         return;
       }
       if (action === 'peak-open-setup') {
+        stopMatchTimer();
         stopBlastLoop();
+        clearPeakAutoNext();
+        clearSpireAutoNext();
         matchState.screen = 'hub';
         blastState.screen = 'hub';
+        spireState.screen = 'hub';
         peakState.screen = 'setup';
+        render();
+        return;
+      }
+      if (action === 'spire-open-setup') {
+        stopBlastLoop();
+        clearPeakAutoNext();
+        clearSpireAutoNext();
+        matchState.screen = 'hub';
+        blastState.screen = 'hub';
+        peakState.screen = 'hub';
+        spireState.screen = 'setup';
+        render();
+        return;
+      }
+      if (action === 'spire-back-hub') {
+        clearSpireAutoNext();
+        spireState.screen = 'hub';
+        render();
+        return;
+      }
+      if (action === 'spire-toggle-sound') {
+        spireState.soundOn = !spireState.soundOn;
+        render();
+        return;
+      }
+      if (action === 'spire-toggle-topic') {
+        const tid = actEl.dataset.topic;
+        if (tid) {
+          if (spireState.selectedTopics.includes(tid)) {
+            if (spireState.selectedTopics.length > 1) spireState.selectedTopics = spireState.selectedTopics.filter(x => x !== tid);
+          } else {
+            spireState.selectedTopics.push(tid);
+          }
+          render();
+        }
+        return;
+      }
+      if (action === 'spire-set-diff') {
+        spireState.difficulty = actEl.dataset.diff || 'warrior';
+        render();
+        return;
+      }
+      if (action === 'spire-set-mode') {
+        spireState.mode = actEl.dataset.mode || 'mixed';
+        render();
+        return;
+      }
+      if (action === 'spire-start-now') {
+        startSpireGame();
+        return;
+      }
+      if (action === 'spire-answer') {
+        answerSpireOption(actEl.dataset.opt);
+        return;
+      }
+      if (action === 'spire-prev') {
+        goSpirePrev();
+        return;
+      }
+      if (action === 'spire-next') {
+        goSpireNext();
+        return;
+      }
+      if (action === 'spire-jump-current') {
+        goSpireToCurrent();
+        return;
+      }
+      if (action === 'spire-replay-audio') {
+        if (spireState.currentItem && spireState.currentItem.wordObj) {
+          const w = spireState.currentItem.wordObj;
+          try { speakText(w.word, null, null, w); } catch (e) {}
+        }
+        return;
+      }
+      if (action === 'spire-pick-relic') {
+        pickSpireRelic(actEl.dataset.relic);
+        return;
+      }
+      if (action === 'spire-reroll-chest') {
+        if (spireState.screen === 'chest' && spireState.gold >= 15) {
+          spireState.gold -= 15;
+          rollSpireRelicChoices();
+          spireSfx.shield();
+          render();
+        }
+        return;
+      }
+      if (action === 'spire-cashout') {
+        spireState.won = true;
+        saveSpireRecord(true);
+        spireState.screen = 'end';
+        render();
+        return;
+      }
+      if (action === 'spire-enter-endless') {
+        spireState.endlessMode = true;
+        spireState.heroHp = Math.min(spireState.heroMaxHp, spireState.heroHp + 35);
+        rollSpireRelicChoices();
+        spireSfx.bossRoar();
+        spireState.screen = 'chest';
         render();
         return;
       }
@@ -8402,6 +10296,29 @@
       if (state.view === 'games' && peakState.screen === 'play') {
         if (e.key === 'ArrowLeft') { e.preventDefault(); goPeakPrev(); return; }
         if (e.key === 'ArrowRight') { e.preventDefault(); goPeakNext(); return; }
+      }
+      if (state.view === 'games' && spireState.screen === 'play') {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea') {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goSpirePrev(); return; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); goSpireNext(); return; }
+          if (e.code === 'Space') {
+            e.preventDefault();
+            if (spireState.currentItem && spireState.currentItem.wordObj) {
+              const w = spireState.currentItem.wordObj;
+              try { speakText(w.word, null, null, w); } catch (err) {}
+            }
+            return;
+          }
+          if (!spireState.answered && ['1', '2', '3', '4'].includes(e.key)) {
+            const idx = Number(e.key) - 1;
+            if (spireState.options[idx]) {
+              e.preventDefault();
+              answerSpireOption(spireState.options[idx].id);
+            }
+            return;
+          }
+        }
       }
       if (state.view === 'quiz' && state.quizActive && state.quizMode === 'spelling' && !state.quizAnswered) {
         if (e.key === 'Backspace' && state.spellPicked.length) {
