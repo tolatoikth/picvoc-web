@@ -112,6 +112,29 @@
     .settings-previewing { opacity: 0.22 !important; }
     body.bg-mode-dark h2.text-slate-900,
     body.bg-mode-dark .text-slate-900.dark-adapt { color: #F5F3FF !important; }
+    body.bg-mode-dark .bg-white h2.text-slate-900,
+    body.bg-mode-dark .fc-back-face h2 { color: #160A33 !important; }
+    .fc-deck-wrap { position: relative; }
+    .fc-deck-wrap::before,
+    .fc-deck-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 10px 14px -8px 14px;
+      border-radius: 30px;
+      pointer-events: none;
+      transition: transform 0.35s ease;
+    }
+    .fc-deck-wrap::before {
+      background: rgba(124, 58, 237, 0.16);
+      border: 1.5px solid rgba(196, 181, 253, 0.55);
+      transform: rotate(-1.6deg) translateY(4px);
+    }
+    .fc-deck-wrap::after {
+      background: rgba(46, 242, 155, 0.14);
+      border: 1.5px solid rgba(110, 231, 183, 0.45);
+      transform: rotate(1.4deg) translateY(8px);
+      z-index: 0;
+    }
     @keyframes matchShake {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-6px) rotate(-1.5deg); }
@@ -2225,59 +2248,58 @@
     function renderFlashcard() {
       const deck = state.fcDeck;
       const current = deck[state.fcIndex];
+      const readyTopics = TOPICS.filter(t => getWordsByTopic(t.id).length > 0);
+      const totalReadyWords = VOCAB.length;
 
       const controlsTop = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-white/95 rounded-2xl border-2 border-[#EDE5FF] p-2.5 sm:p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="fc-topic-select" class="text-[11px] font-extrabold uppercase tracking-wider text-[#6D28D9] shrink-0 hidden sm:inline">Chủ đề:</label>
+            <select id="fc-topic-select"
+              class="flex-1 sm:max-w-[260px] px-3 py-2 rounded-xl bg-[#F7F5FF] border border-[#DDD6FE] text-xs font-extrabold text-[#160A33] focus:outline-none focus:ring-2 focus:ring-[#6D28D9] cursor-pointer">
+              <option value="all" ${state.topicFilter === 'all' && state.fcFilter !== 'favorites' ? 'selected' : ''}>Tất cả chủ đề (${totalReadyWords} từ)</option>
+              ${readyTopics.map(t => {
+                const cnt = getWordsByTopic(t.id).length;
+                return `<option value="${escapeAttr(t.id)}" ${state.topicFilter === t.id && state.fcFilter !== 'favorites' ? 'selected' : ''}>${escapeHtml(t.name)} · ${escapeHtml(t.viName)} (${cnt} từ)</option>`;
+              }).join('')}
+            </select>
+          </div>
+
           <div class="flex items-center gap-1.5 flex-wrap">
-            ${TOPICS.map(t => `
-              <button data-action="fc-topic" data-topic="${escapeAttr(t.id)}" type="button"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
-                  state.topicFilter === t.id && state.fcFilter !== 'favorites'
-                    ? 'bg-emerald-600 text-white border-emerald-600'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                }">${escapeHtml(t.name)}</button>
-            `).join('')}
-            <button data-action="fc-topic" data-topic="all" type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
-                state.topicFilter === 'all' && state.fcFilter !== 'favorites'
-                  ? 'bg-emerald-600 text-white border-emerald-600'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-              }">Tất cả</button>
             <button data-action="fc-filter-mode" data-mode="unlearned" type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              class="px-3 py-2 rounded-xl text-xs font-extrabold border transition ${
                 state.fcFilter === 'unlearned'
-                  ? 'bg-amber-500 text-white border-amber-500'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
+                  : 'bg-[#F7F5FF] text-[#5B5373] border-[#EDE5FF] hover:bg-[#EDE5FF]'
               }">Chưa thuộc</button>
             <button data-action="fc-filter-mode" data-mode="favorites" type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              class="px-3 py-2 rounded-xl text-xs font-extrabold border transition ${
                 state.fcFilter === 'favorites'
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-[#6D28D9] text-white border-[#6D28D9] shadow-xs'
+                  : 'bg-[#F7F5FF] text-[#5B5373] border-[#EDE5FF] hover:bg-[#EDE5FF]'
               }">Yêu thích</button>
+            <button data-action="fc-shuffle" type="button" title="Xáo trộn thẻ"
+              class="px-3 py-2 rounded-xl bg-[#F7F5FF] border border-[#EDE5FF] hover:bg-[#EDE5FF] text-xs font-extrabold text-[#160A33] flex items-center gap-1.5 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5 text-[#6D28D9]"></i> Xáo
+            </button>
           </div>
-          <button data-action="fc-shuffle" type="button"
-            class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Xáo thẻ
-          </button>
         </div>
       `;
 
       if (!current) {
         return `
-          <section class="space-y-5 max-w-2xl mx-auto">
-            <div>
-              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ôn tập Flashcard</h1>
-              <p class="text-sm text-slate-500 mt-0.5">Chạm vào thẻ để lật xem nghĩa tiếng Việt, phiên âm và ví dụ.</p>
+          <section class="space-y-4 max-w-3xl mx-auto">
+            <div class="flex items-center justify-between gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold text-[#160A33] dark-adapt">Thẻ ghi nhớ 3D</h1>
             </div>
             ${controlsTop}
-            <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center">
+            <div class="bg-white rounded-3xl border-2 border-[#EDE5FF] p-10 text-center shadow-sm">
               <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
                 <i data-lucide="check-circle-2" class="w-6 h-6"></i>
               </div>
-              <h3 class="font-bold text-slate-900">Không còn thẻ nào trong bộ lọc này</h3>
-              <p class="text-sm text-slate-500 mt-1">Bạn đã hoàn thành nhóm thẻ này hoặc chưa lưu từ yêu thích.</p>
-              <button data-action="fc-reset-all" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
+              <h3 class="font-extrabold text-[#160A33]">Không còn thẻ nào trong bộ lọc này</h3>
+              <p class="text-sm text-[#5B5373] mt-1">Bạn đã hoàn thành nhóm thẻ này hoặc chưa lưu từ yêu thích.</p>
+              <button data-action="fc-reset-all" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#6D28D9] text-white text-sm font-extrabold hover:bg-[#5B21B6] transition">
                 Xem lại tất cả thẻ
               </button>
             </div>
@@ -2289,110 +2311,139 @@
       const topicObj = getTopicObj(current.topic);
       const isDone = state.learned.has(current.id);
       const isFav = state.favorites.has(current.id);
+      const pct = Math.round(((state.fcIndex + 1) / deck.length) * 100);
+      const collocs = Array.isArray(current.collocations) ? current.collocations.slice(0, 3) : [];
 
       return `
-        <section class="space-y-5 max-w-2xl mx-auto">
-          <div class="flex items-center justify-between gap-2">
+        <section class="space-y-4 max-w-3xl mx-auto">
+          <!-- Compact Header + Progress -->
+          <div class="flex items-center justify-between gap-3">
             <div>
-              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ôn tập Flashcard</h1>
-              <p class="text-sm text-slate-500 mt-0.5">Nhìn hình đoán từ, sau đó chạm thẻ để lật kiểm tra đáp án.</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-[#160A33] dark-adapt">Thẻ ghi nhớ 3D</h1>
             </div>
-            <span class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700">
-              ${state.fcIndex + 1} / ${deck.length}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#5B21B6] shadow-2xs">
+                Thẻ ${state.fcIndex + 1} / ${deck.length}
+              </span>
+            </div>
           </div>
 
+          <!-- Smart Single-Row Topic & Filter Bar (Zero 100-button scroll!) -->
           ${controlsTop}
 
-          <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-            <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${Math.round(((state.fcIndex + 1) / deck.length) * 100)}%"></div>
+          <!-- Slim Gradient Progress Bar -->
+          <div class="w-full h-1.5 bg-white/60 rounded-full overflow-hidden border border-[#EDE5FF]">
+            <div class="bg-gradient-to-r from-[#6D28D9] to-[#2EF29B] h-full transition-all duration-300" style="width: ${pct}%"></div>
           </div>
 
-          <div class="perspective-1000">
-            <div id="flashcard-inner" data-action="fc-flip"
-              class="relative w-full min-h-[380px] sm:min-h-[410px] preserve-3d card-flip cursor-pointer ${state.fcFlipped ? 'rotate-y-180' : ''}">
-
-              <!-- Front -->
-              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${topicObj.accentBg} ${topicObj.accentText}">${escapeHtml(topicObj.name)}</span>
-                  <div class="flex items-center gap-1.5">
-                    <button data-action="speak-vocab" data-id="${escapeAttr(current.id)}" type="button"
-                      class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition" title="Nghe phát âm">
-                      <i data-lucide="volume-2" class="w-5 h-5"></i>
-                    </button>
-                    <button data-action="toggle-fav" data-id="${escapeAttr(current.id)}" type="button"
-                      class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center justify-center transition" title="Yêu thích">
-                      <i data-lucide="star" class="w-4 h-4 ${isFav ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}"></i>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="w-full max-w-[300px] aspect-[4/3] mx-auto my-3 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shrink-0">
-                  ${renderWordVisual(current, 'w-16 h-16')}
-                </div>
-
-                <div class="text-center">
-                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
-                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
-                    Chạm vào thẻ để lật xem từ &amp; nghĩa
-                  </span>
-                </div>
-              </div>
-
-              <!-- Back -->
-              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-3xl border-2 border-emerald-200 shadow-sm p-6 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(current.pos)} • ${escapeHtml(current.level)}</span>
-                  <button data-action="speak-vocab" data-id="${escapeAttr(current.id)}" type="button"
-                    class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
-                    <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe lại
-                  </button>
-                </div>
-
-                <div class="text-center my-2 space-y-2">
-                  <h2 class="text-3xl font-extrabold text-slate-900">${escapeHtml(current.word)}</h2>
-                  <div class="text-sm font-medium text-slate-500">${escapeHtml(ipa)}</div>
-                  <div class="text-xl font-bold text-emerald-700 pt-1">${escapeHtml(current.vi)}</div>
-                  <p class="text-sm text-slate-600 max-w-md mx-auto">${escapeHtml(current.enDef)}</p>
-                </div>
-
-                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 text-left">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Ví dụ</p>
-                      <p class="text-sm font-medium text-slate-800">${escapeHtml(current.example)}</p>
-                      <p class="text-xs text-slate-500 mt-1">${escapeHtml(current.exampleVi)}</p>
-                    </div>
-                    <button data-action="speak-word" data-text="${escapeAttr(current.example)}" type="button"
-                      class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-emerald-600 hover:bg-emerald-50 flex items-center justify-center shrink-0">
-                      <i data-lucide="volume-2" class="w-4 h-4"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <div class="grid grid-cols-4 gap-2.5">
-            <button data-action="fc-prev" type="button"
-              class="py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center gap-1 transition">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i> Trước
+          <!-- Collector 3D Card Stage with Flanking Side Arrows -->
+          <div class="flex items-center gap-2 sm:gap-4 pt-1">
+            <button data-action="fc-prev" type="button" title="Thẻ trước (←)"
+              class="w-10 h-14 sm:w-12 sm:h-16 rounded-2xl bg-white hover:bg-[#F3EEFF] border-2 border-[#DDD6FE] text-[#6D28D9] shadow-md flex items-center justify-center shrink-0 transition active:scale-95">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
+
+            <div class="flex-1 min-w-0 fc-deck-wrap">
+              <div class="perspective-1000 relative z-10">
+                <div id="flashcard-inner" data-action="fc-flip"
+                  class="relative w-full min-h-[390px] sm:min-h-[420px] preserve-3d card-flip cursor-pointer ${state.fcFlipped ? 'rotate-y-180' : ''}">
+
+                  <!-- FRONT FACE: Collector Visual Card -->
+                  <div class="absolute inset-0 backface-hidden bg-white rounded-[30px] border-2 border-[#DDD6FE] shadow-xl overflow-hidden flex flex-col justify-between">
+                    <div class="h-2 w-full bg-gradient-to-r from-[#6D28D9] via-[#A855F7] to-[#2EF29B]"></div>
+                    <div class="px-5 sm:px-6 pt-4 pb-5 flex-1 flex flex-col justify-between">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#F3EEFF] text-[#6D28D9] border border-[#DDD6FE]">${escapeHtml(topicObj.name)}</span>
+                          <span class="text-[11px] font-extrabold px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(current.level)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <button data-action="speak-vocab" data-id="${escapeAttr(current.id)}" type="button"
+                            class="w-9 h-9 rounded-xl bg-[#F3EEFF] hover:bg-[#E4DAFF] text-[#6D28D9] flex items-center justify-center transition" title="Nghe phát âm">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                          </button>
+                          <button data-action="toggle-fav" data-id="${escapeAttr(current.id)}" type="button"
+                            class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 flex items-center justify-center transition" title="Yêu thích">
+                            <i data-lucide="star" class="w-4 h-4 ${isFav ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="w-full max-w-[320px] aspect-[4/3] mx-auto my-3 rounded-[22px] overflow-hidden bg-slate-100 border-4 border-[#F3EEFF] shadow-md shrink-0">
+                        ${renderWordVisual(current, 'w-16 h-16')}
+                      </div>
+
+                      <div class="text-center">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] bg-[#F7F5FF] px-3.5 py-1.5 rounded-full border border-[#DDD6FE]">
+                          <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                          Chạm vào thẻ hoặc bấm Space để lật đáp án
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BACK FACE: High-Contrast Collector Answer Card (Guaranteed Dark Ink!) -->
+                  <div class="fc-back-face absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-[30px] border-2 border-[#7C3AED] shadow-xl overflow-hidden flex flex-col justify-between">
+                    <div class="bg-gradient-to-r from-[#2E1065] via-[#5B21B6] to-[#6D28D9] px-5 sm:px-6 py-3 flex items-center justify-between text-white">
+                      <span class="text-xs font-extrabold tracking-wide">${escapeHtml(current.pos)} · Cấp độ ${escapeHtml(current.level)}</span>
+                      <button data-action="speak-vocab" data-id="${escapeAttr(current.id)}" type="button"
+                        class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe lại
+                      </button>
+                    </div>
+
+                    <div class="px-5 sm:px-6 py-4 flex-1 flex flex-col justify-between gap-2.5">
+                      <div class="text-center space-y-1.5">
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:#160A33 !important;">${escapeHtml(current.word)}</h2>
+                        <div class="text-sm font-bold" style="color:#6D28D9;">${escapeHtml(ipa)}</div>
+                        <div class="text-lg sm:text-xl font-extrabold pt-0.5" style="color:#047857;">${escapeHtml(current.vi)}</div>
+                        <p class="text-xs sm:text-sm max-w-md mx-auto leading-relaxed" style="color:#475569;">${escapeHtml(current.enDef)}</p>
+                      </div>
+
+                      ${collocs.length ? `
+                        <div class="flex items-center justify-center flex-wrap gap-1.5">
+                          ${collocs.map(c => `<span class="px-2.5 py-0.5 rounded-lg bg-[#F3EEFF] border border-[#DDD6FE] text-[11px] font-bold" style="color:#5B21B6;">${escapeHtml(c)}</span>`).join('')}
+                        </div>
+                      ` : ''}
+
+                      <div class="bg-[#F8F7FF] rounded-2xl p-3 border border-[#EDE5FF] text-left">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="min-w-0">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider mb-0.5" style="color:#6D28D9;">Ví dụ IELTS</p>
+                            <p class="text-xs sm:text-sm font-semibold leading-snug" style="color:#0F172A;">${escapeHtml(current.example)}</p>
+                            <p class="text-xs mt-1 leading-snug" style="color:#64748B;">${escapeHtml(current.exampleVi)}</p>
+                          </div>
+                          <button data-action="speak-word" data-text="${escapeAttr(current.example)}" type="button"
+                            class="w-8 h-8 rounded-lg bg-white border border-[#DDD6FE] text-[#6D28D9] hover:bg-[#F3EEFF] flex items-center justify-center shrink-0">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <button data-action="fc-next" type="button" title="Thẻ tiếp theo (→)"
+              class="w-10 h-14 sm:w-12 sm:h-16 rounded-2xl bg-white hover:bg-[#F3EEFF] border-2 border-[#DDD6FE] text-[#6D28D9] shadow-md flex items-center justify-center shrink-0 transition active:scale-95">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Mastery Action Bar -->
+          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto pt-2">
             <button data-action="fc-mark-review" type="button"
-              class="py-3 rounded-2xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center gap-1 transition">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Ôn lại
+              class="btn-tactile py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Chưa nhớ · Ôn lại
             </button>
             <button data-action="fc-mark-learned" type="button"
-              class="py-3 rounded-2xl ${isDone ? 'bg-emerald-700' : 'bg-emerald-600'} hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1 transition">
-              <i data-lucide="check" class="w-4 h-4"></i> Đã thuộc
-            </button>
-            <button data-action="fc-next" type="button"
-              class="py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center gap-1 transition">
-              Tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              class="btn-tactile py-3 rounded-2xl ${isDone ? 'bg-emerald-700 border-emerald-900' : 'bg-[#2EF29B] hover:bg-[#1EE08A] border-[#10B981]'} ${isDone ? 'text-white' : 'text-[#160A33]'} font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="check" class="w-4 h-4"></i> ${isDone ? 'Đã thuộc (Tiếp)' : 'Đánh dấu đã thuộc'}
             </button>
           </div>
+          <p class="text-center text-[11px] font-semibold text-slate-400">Phím tắt: Space lật thẻ · &larr;/&rarr; đổi thẻ · Enter đánh dấu đã thuộc</p>
         </section>
       `;
     }
@@ -9463,6 +9514,15 @@
         spireCanvasEngine.stop();
       }
 
+      const fcTopicSel = document.getElementById('fc-topic-select');
+      if (fcTopicSel) {
+        fcTopicSel.addEventListener('change', (e) => {
+          state.topicFilter = e.target.value || 'all';
+          state.fcFilter = 'all';
+          initFlashcards();
+          render();
+        });
+      }
       const matchSearchEl = document.getElementById('match-custom-search');
       if (matchSearchEl) {
         matchSearchEl.addEventListener('input', (e) => {
