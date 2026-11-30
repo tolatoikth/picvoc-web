@@ -2000,7 +2000,7 @@
               </div>
               <div class="inline-flex bg-white border border-slate-200 p-1 rounded-xl self-start">
                 <button data-action="set-fav-subtab" data-subtab="words" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">Từ yêu thích (${state.favorites.size})</button>
-                <button data-action="set-fav-subtab" data-subtab="topics" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-2xs">Chủ đề yêu thích (${favTopics.length})</button>
+                <button data-action="set-fav-subtab" data-subtab="topics" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#2563EB] text-white shadow-2xs">Chủ đề yêu thích (${favTopics.length})</button>
               </div>
             </div>
             ${favTopics.length ? `
@@ -2014,7 +2014,7 @@
                 </div>
                 <h3 class="font-bold text-slate-900">Chưa có chủ đề yêu thích</h3>
                 <p class="text-sm text-slate-500 mt-1">Bấm biểu tượng ngôi sao ở góc trên bất kỳ thẻ chủ đề nào để ghim vào đây.</p>
-                <button data-nav="home" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
+                <button data-nav="home" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-[#1D4ED8] transition">
                   Xem danh sách chủ đề
                 </button>
               </div>
@@ -2026,7 +2026,7 @@
         ? VOCAB.filter(w => state.favorites.has(w.id))
         : getWordsByTopic(state.topicFilter);
 
-      const headerTitle = onlyFavorites ? 'Từ vựng yêu thích' : 'Học từ vựng qua hình ảnh';
+      const headerTitle = onlyFavorites ? 'Từ vựng yêu thích' : 'Học từ vựng';
       const headerSub = onlyFavorites
         ? 'Danh sách các từ bạn đã đánh dấu sao để ôn tập nhanh.'
         : 'Chạm nút loa để nghe phát âm chuẩn, hoặc bấm vào thẻ để xem ví dụ và cụm từ đi kèm.';
@@ -2424,8 +2424,8 @@
           ${controlsTop}
 
           <!-- Slim Gradient Progress Bar -->
-          <div class="w-full h-1.5 bg-white/60 rounded-full overflow-hidden border border-[#EDE5FF]">
-            <div class="bg-gradient-to-r from-[#6D28D9] to-[#2EF29B] h-full transition-all duration-300" style="width: ${pct}%"></div>
+          <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div class="bg-gradient-to-r from-[#2563EB] to-[#6D28D9] h-full transition-all duration-300" style="width: ${pct}%"></div>
           </div>
 
           <!-- Collector 3D Card Stage with Flanking Side Arrows -->
@@ -2452,7 +2452,7 @@
 
                   <!-- FRONT FACE: Collector Visual Card -->
                   <div class="absolute inset-0 backface-hidden bg-white rounded-[30px] border-2 border-[#DDD6FE] shadow-xl overflow-hidden flex flex-col justify-between">
-                    <div class="h-2 w-full bg-gradient-to-r from-[#6D28D9] via-[#A855F7] to-[#2EF29B]"></div>
+                    <div class="h-1.5 w-full bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED]"></div>
                     <div class="px-5 sm:px-6 pt-4 pb-5 flex-1 flex flex-col justify-between">
                       <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5">
@@ -2486,7 +2486,7 @@
 
                   <!-- BACK FACE: High-Contrast Collector Answer Card (Guaranteed Dark Ink!) -->
                   <div class="fc-back-face absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-[30px] border-2 border-[#7C3AED] shadow-xl overflow-hidden flex flex-col justify-between">
-                    <div class="bg-gradient-to-r from-[#2E1065] via-[#5B21B6] to-[#6D28D9] px-5 sm:px-6 py-3 flex items-center justify-between text-white">
+                    <div class="bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#5B21B6] px-5 sm:px-6 py-3 flex items-center justify-between text-white">
                       <span class="text-xs font-extrabold tracking-wide">${escapeHtml(current.pos)} · Cấp độ ${escapeHtml(current.level)}</span>
                       <button data-action="speak-vocab" data-id="${escapeAttr(current.id)}" type="button"
                         class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold flex items-center gap-1.5 transition">
@@ -2541,7 +2541,7 @@
               <i data-lucide="refresh-cw" class="w-4 h-4"></i> Chưa nhớ · Ôn lại
             </button>
             <button data-action="fc-mark-learned" type="button"
-              class="btn-tactile py-3 rounded-2xl ${isDone ? 'bg-emerald-700 border-emerald-900' : 'bg-[#2EF29B] hover:bg-[#1EE08A] border-[#10B981]'} ${isDone ? 'text-white' : 'text-[#160A33]'} font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              class="py-3 rounded-xl border ${isDone ? 'bg-emerald-600 border-emerald-700 text-white' : 'bg-[#2563EB] hover:bg-[#1D4ED8] border-[#1D4ED8] text-white'} font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition">
               <i data-lucide="check" class="w-4 h-4"></i> ${isDone ? 'Đã thuộc (Tiếp)' : 'Đánh dấu đã thuộc'}
             </button>
           </div>
@@ -3002,29 +3002,29 @@
             <div>
               <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">1. Chọn chủ đề</label>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                ${TOPICS.map(t => {
+                ${TOPICS.filter(t => getWordsByTopic(t.id).length > 0).map(t => {
                   const active = state.quizTopic === t.id;
                   const c = Math.min(15, getWordsByTopic(t.id).length);
                   return `
                     <button data-action="quiz-set-topic" data-topic="${escapeAttr(t.id)}" type="button"
-                      class="p-3 rounded-2xl border text-left transition ${
+                      class="p-3 rounded-xl border text-left transition ${
                         active
-                          ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-[#EFF6FF] border-[#2563EB] text-[#1E3A8A] ring-1 ring-[#2563EB]'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                       }">
                       <div class="font-bold text-sm">${escapeHtml(t.name)}</div>
-                      <div class="text-xs ${active ? 'text-emerald-700' : 'text-slate-500'}">${c} câu</div>
+                      <div class="text-xs ${active ? 'text-[#2563EB]' : 'text-slate-500'}">${c} câu</div>
                     </button>
                   `;
                 }).join('')}
                 <button data-action="quiz-set-topic" data-topic="all" type="button"
-                  class="p-3 rounded-2xl border text-left transition ${
+                  class="p-3 rounded-xl border text-left transition ${
                     state.quizTopic === 'all'
-                      ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-500'
-                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#EFF6FF] border-[#2563EB] text-[#1E3A8A] ring-1 ring-[#2563EB]'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                   }">
                   <div class="font-bold text-sm">Tổng hợp</div>
-                  <div class="text-xs ${state.quizTopic === 'all' ? 'text-emerald-700' : 'text-slate-500'}">${Math.min(15, VOCAB.length)} câu</div>
+                  <div class="text-xs ${state.quizTopic === 'all' ? 'text-[#2563EB]' : 'text-slate-500'}">${Math.min(15, VOCAB.length)} câu</div>
                 </button>
               </div>
             </div>
@@ -3038,11 +3038,11 @@
                     <button data-action="quiz-set-mode" data-mode="${m.id}" type="button"
                       class="w-full p-4 rounded-2xl border text-left flex items-center gap-3.5 transition ${
                         active
-                          ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500'
+                          ? 'bg-[#EFF6FF] border-[#2563EB] ring-1 ring-[#2563EB]'
                           : 'bg-white border-slate-200 hover:bg-slate-50'
                       }">
                       <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        active ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
+                        active ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-slate-600'
                       }">
                         <i data-lucide="${m.icon}" class="w-5 h-5"></i>
                       </div>
@@ -3051,7 +3051,7 @@
                         <div class="text-xs text-slate-500 mt-0.5">${m.desc}</div>
                       </div>
                       <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                        active ? 'border-emerald-600 bg-emerald-600' : 'border-slate-300'
+                        active ? 'border-[#2563EB] bg-[#2563EB]' : 'border-slate-300'
                       }">
                         ${active ? '<div class="w-2 h-2 rounded-full bg-white"></div>' : ''}
                       </div>
@@ -3062,7 +3062,7 @@
             </div>
 
             <button data-action="quiz-start" type="button"
-              class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+              class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-xs transition">
               <i data-lucide="play" class="w-4 h-4"></i>
               <span>Bắt đầu kiểm tra</span>
             </button>
@@ -3321,7 +3321,7 @@
             </div>
 
             <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${pct}%"></div>
+              <div class="bg-gradient-to-r from-[#2563EB] to-[#6D28D9] h-full transition-all duration-300" style="width: ${pct}%"></div>
             </div>
           </div>
 
@@ -3353,7 +3353,7 @@
                     <div class="text-xs text-slate-600 truncate">${escapeHtml(w.vi)} — ${escapeHtml(w.example)}</div>
                   </div>
                   <button data-action="quiz-next" type="button"
-                    class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-1.5 shrink-0 transition">
+                    class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold flex items-center gap-1.5 shrink-0 transition">
                     <span>${state.quizIndex + 1 < total ? 'Câu tiếp' : 'Xem kết quả'}</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                   </button>
@@ -9583,9 +9583,19 @@
       if (!main) return;
       if (state.loading && !VOCAB.length) {
         main.innerHTML = `
-          <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
-            <div class="w-10 h-10 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mx-auto"></div>
-            <p class="text-sm font-semibold text-slate-600">Đang tải dữ liệu từ vựng từ Supabase...</p>
+          <div class="space-y-5 animate-pulse">
+            <div class="h-36 rounded-2xl bg-slate-200/80"></div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="h-20 rounded-xl bg-white border border-slate-200"></div>
+              <div class="h-20 rounded-xl bg-white border border-slate-200"></div>
+              <div class="h-20 rounded-xl bg-white border border-slate-200"></div>
+              <div class="h-20 rounded-xl bg-white border border-slate-200"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="h-44 rounded-2xl bg-white border border-slate-200"></div>
+              <div class="h-44 rounded-2xl bg-white border border-slate-200"></div>
+              <div class="h-44 rounded-2xl bg-white border border-slate-200"></div>
+            </div>
           </div>
         `;
       } else if (state.view === 'home') {
