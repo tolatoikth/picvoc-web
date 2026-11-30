@@ -182,8 +182,49 @@
     .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .rotate-y-180 { transform: rotateY(180deg); }
     .card-flip { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .card-hover { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease; }
-    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -10px rgba(10, 9, 45, 0.14); border-color: #C7D0FF; }
+    .card-hover { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.16); border-color: #BFDBFE; }
+    .hero-banner-rich {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(122deg, #1E3A8A 0%, #2563EB 52%, #5B21B6 100%);
+      box-shadow: 0 14px 32px -12px rgba(30, 58, 138, 0.42);
+    }
+    .hero-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.18) 55%, transparent 88%);
+      -webkit-mask-image: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.18) 55%, transparent 88%);
+    }
+    .hero-stat-tile {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .hero-stat-tile:hover {
+      transform: translateY(-5px);
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.36);
+    }
+    .hero-stat-tile:active {
+      transform: translateY(-2px);
+    }
+    .mode-card-rich {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+    }
+    .mode-card-rich:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.18);
+    }
+    .mode-card-rich.mode-violet:hover {
+      box-shadow: 0 14px 28px -10px rgba(109, 40, 217, 0.18);
+    }
+    @keyframes heroDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+    .hero-motif-drift { animation: heroDrift 6.5s ease-in-out infinite; }
     .btn-tactile { border-bottom-width: 3px; transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease; }
     .btn-tactile:active { transform: translateY(1px); border-bottom-width: 1px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -267,17 +308,20 @@
           </button>
           <button data-nav="learn" type="button" class="nav-btn w-full px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold flex items-center gap-3 whitespace-nowrap transition">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-              <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 1 4 17.5v-11Z" fill="currentColor" opacity="0.22"/>
-              <path d="M12 4h5.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H12V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M3.5 6A2.5 2.5 0 0 1 6 3.5h5v17H6A2.5 2.5 0 0 1 3.5 18V6Z" fill="currentColor" opacity="0.28"/>
+              <path d="M13 3.5h5A2.5 2.5 0 0 1 20.5 6v12a2.5 2.5 0 0 1-2.5 2.5h-5v-17Z" fill="currentColor"/>
+              <rect x="11" y="3.5" width="2" height="17" fill="currentColor" opacity="0.72"/>
+              <path d="M15.3 3.5h2.8v5.2l-1.4-1.2-1.4 1.2V3.5Z" fill="#FFFFFF"/>
             </svg>
             <span>Học từ vựng</span>
           </button>
           <button data-nav="flashcard" type="button" class="nav-btn w-full px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold flex items-center gap-3 whitespace-nowrap transition">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-              <rect x="5" y="7" width="15" height="12" rx="3" fill="currentColor" opacity="0.2"/>
-              <rect x="3" y="4" width="15" height="12" rx="3" fill="white" stroke="currentColor" stroke-width="2"/>
-              <path d="M7 9h7M7 12.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <rect x="3.5" y="4.5" width="12.5" height="15" rx="3" transform="rotate(-10 3.5 4.5)" fill="currentColor" opacity="0.28"/>
+              <rect x="7" y="4" width="13.5" height="16" rx="3.2" fill="currentColor"/>
+              <path d="M16.5 4h.8A3.2 3.2 0 0 1 20.5 7.2V8h-2.4A1.6 1.6 0 0 1 16.5 6.4V4Z" fill="#FFFFFF" opacity="0.55"/>
+              <rect x="10" y="10.8" width="7.5" height="2" rx="1" fill="#FFFFFF"/>
+              <rect x="10" y="14.5" width="4.8" height="1.8" rx="0.9" fill="#FFFFFF" opacity="0.65"/>
             </svg>
             <span>Thẻ ghi nhớ</span>
           </button>
@@ -294,10 +338,12 @@
           <div class="px-3.5 pb-1 text-[11px] font-semibold text-slate-400">Luyện tập</div>
           <button data-nav="games" type="button" class="nav-btn w-full px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold flex items-center gap-3 whitespace-nowrap transition">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-              <rect x="2.5" y="6.5" width="19" height="12" rx="5" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="2"/>
-              <path d="M8 10.5v4M6 12.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="15.5" cy="11.5" r="1.2" fill="currentColor"/>
-              <circle cx="17.8" cy="13.5" r="1.2" fill="currentColor"/>
+              <rect x="2.5" y="6" width="19" height="12.5" rx="6.25" fill="currentColor"/>
+              <rect x="7.4" y="9.4" width="2" height="5.8" rx="1" fill="#FFFFFF"/>
+              <rect x="5.5" y="11.3" width="5.8" height="2" rx="1" fill="#FFFFFF"/>
+              <circle cx="16.2" cy="10.8" r="1.35" fill="#FFFFFF"/>
+              <circle cx="14.4" cy="13.8" r="1.35" fill="#FFFFFF" opacity="0.65"/>
+              <circle cx="18" cy="13.8" r="1.35" fill="#FFFFFF" opacity="0.82"/>
             </svg>
             <span>Trò chơi</span>
           </button>
@@ -315,10 +361,12 @@
             <span>Yêu thích</span>
           </button>
           <button data-action="open-ai-tab" type="button" id="sidebar-ai-btn"
-            class="w-full px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold flex items-center gap-3 whitespace-nowrap text-[#2E3856] hover:bg-[#EDEFFF] hover:text-[#4255FF] transition">
+            class="w-full px-3.5 py-2.5 rounded-xl text-[13.5px] font-bold flex items-center gap-3 whitespace-nowrap text-[#334155] hover:bg-[#F5F3FF] hover:text-[#6D28D9] transition">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-              <path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4.5 3.5V17H7a3 3 0 0 1-3-3V6Z" fill="#4255FF" opacity="0.18" stroke="#4255FF" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="9" cy="10" r="1.2" fill="#4255FF"/><circle cx="12" cy="10" r="1.2" fill="#4255FF"/><circle cx="15" cy="10" r="1.2" fill="#4255FF"/>
+              <path d="M3.5 9.2A5.7 5.7 0 0 1 9.2 3.5h5.6a5.7 5.7 0 0 1 5.7 5.7v2.6a5.7 5.7 0 0 1-5.7 5.7H9.6l-4.6 2.8a.9.9 0 0 1-1.5-.7V9.2Z" fill="#6D28D9"/>
+              <rect x="8.2" y="8.8" width="1.9" height="4.4" rx="0.95" fill="#DDD6FE"/>
+              <rect x="11.05" y="7" width="1.9" height="8" rx="0.95" fill="#FFFFFF"/>
+              <rect x="13.9" y="8.2" width="1.9" height="5.6" rx="0.95" fill="#DDD6FE"/>
             </svg>
             <span>Luyện nói AI</span>
           </button>
@@ -351,7 +399,7 @@
             <img src="data:image/webp;base64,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" alt="KaDoc" class="w-11 h-11 rounded-2xl shadow-lg ring-1 ring-white/15 object-cover shrink-0" />
             <div>
               <div class="text-lg font-extrabold text-white tracking-tight leading-none">KaDoc</div>
-              <div class="text-xs text-emerald-300/90 font-semibold mt-1">Học từ vựng qua hình ảnh &amp; AI</div>
+              <div class="text-xs text-blue-300/90 font-semibold mt-1">Học từ vựng qua hình ảnh &amp; AI</div>
             </div>
           </div>
           <p class="text-xs leading-relaxed text-slate-400 max-w-xs">
@@ -367,11 +415,11 @@
         <div class="md:col-span-2 space-y-3">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Học tập</h4>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><button data-footer-nav="home" type="button" class="hover:text-emerald-300 transition">100 Chủ đề</button></li>
-            <li><button data-footer-nav="learn" type="button" class="hover:text-emerald-300 transition">Học từ vựng</button></li>
-            <li><button data-footer-nav="flashcard" type="button" class="hover:text-emerald-300 transition">Flashcard 3D</button></li>
-            <li><button data-footer-nav="dictionary" type="button" class="hover:text-emerald-300 transition">Từ điển Cambridge</button></li>
-            <li><button data-footer-nav="quiz" type="button" class="hover:text-emerald-300 transition">Kiểm tra năng lực</button></li>
+            <li><button data-footer-nav="home" type="button" class="hover:text-blue-300 transition">100 Chủ đề</button></li>
+            <li><button data-footer-nav="learn" type="button" class="hover:text-blue-300 transition">Học từ vựng</button></li>
+            <li><button data-footer-nav="flashcard" type="button" class="hover:text-blue-300 transition">Flashcard 3D</button></li>
+            <li><button data-footer-nav="dictionary" type="button" class="hover:text-blue-300 transition">Từ điển Cambridge</button></li>
+            <li><button data-footer-nav="quiz" type="button" class="hover:text-blue-300 transition">Kiểm tra năng lực</button></li>
           </ul>
         </div>
 
@@ -379,10 +427,10 @@
         <div class="md:col-span-2 space-y-3">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Hỗ trợ</h4>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><button data-footer-info="terms" type="button" class="hover:text-emerald-300 transition">Điều khoản sử dụng</button></li>
-            <li><button data-footer-info="privacy" type="button" class="hover:text-emerald-300 transition">Chính sách bảo mật</button></li>
-            <li><button data-footer-info="copyright" type="button" class="hover:text-emerald-300 transition">Bản quyền học liệu</button></li>
-            <li><button data-footer-info="contact" type="button" class="hover:text-emerald-300 transition">Liên hệ hợp tác</button></li>
+            <li><button data-footer-info="terms" type="button" class="hover:text-blue-300 transition">Điều khoản sử dụng</button></li>
+            <li><button data-footer-info="privacy" type="button" class="hover:text-blue-300 transition">Chính sách bảo mật</button></li>
+            <li><button data-footer-info="copyright" type="button" class="hover:text-blue-300 transition">Bản quyền học liệu</button></li>
+            <li><button data-footer-info="contact" type="button" class="hover:text-blue-300 transition">Liên hệ hợp tác</button></li>
           </ul>
         </div>
 
@@ -1753,7 +1801,7 @@
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-              <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
+              <i data-lucide="history" class="w-4 h-4 text-[#2563EB]"></i>
               <span>Tiếp tục học gần đây</span>
             </h2>
           </div>
@@ -1762,7 +1810,7 @@
               const prog = getTopicProgress(t.id);
               const lw = st.lastWordId ? VOCAB.find(w => w.id === st.lastWordId) : null;
               return `
-                <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs flex flex-col justify-between gap-2.5">
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs card-hover flex flex-col justify-between gap-2.5">
                   <div>
                     <div class="flex items-center justify-between gap-2">
                       <span class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(t.name)}</span>
@@ -1791,7 +1839,7 @@
         <div class="mt-3 bg-white rounded-2xl border border-slate-200 p-3 shadow-sm">
           <div class="flex items-center justify-between mb-2 px-1">
             <span class="text-xs font-bold text-slate-500">Kết quả tìm từ (${searchMatches.length})</span>
-            <button id="btn-clear-search" type="button" class="text-xs font-semibold text-emerald-600 hover:underline">Xóa lọc</button>
+            <button id="btn-clear-search" type="button" class="text-xs font-semibold text-[#2563EB] hover:underline">Xóa lọc</button>
           </div>
           ${searchMatches.length ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1815,43 +1863,78 @@
 
       return `
         <section class="space-y-6">
-          <!-- Clean Cobalt-Blue & Indigo-Violet Hero Banner (Zing / Quizlet style) -->
-          <div class="rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#5B21B6] p-5 sm:p-6 text-white shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-              <div class="space-y-1.5 max-w-xl">
-                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Tiếp tục học hôm nay</h1>
+          <!-- Cobalt-Blue & Indigo-Violet Hero Banner with Geometric Architectural Motifs -->
+          <div class="hero-banner-rich rounded-2xl p-5 sm:p-6 text-white">
+            <!-- Subtle Architectural Dot Grid & Geometric Arcs -->
+            <div class="hero-dot-grid absolute inset-0 pointer-events-none"></div>
+            <svg class="absolute -right-8 -top-10 w-72 h-72 text-white/[0.08] pointer-events-none select-none" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+              <circle cx="170" cy="90" r="118" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="170" cy="90" r="84" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <circle cx="170" cy="90" r="48" fill="currentColor" fill-opacity="0.38"/>
+              <path d="M22 210L118 114M62 230L158 134" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="hero-motif-drift absolute left-[44%] top-4 w-7 h-7 text-blue-200/35 pointer-events-none hidden lg:block" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 2L17.2 10.8L26 14L17.2 17.2L14 26L10.8 17.2L2 14L10.8 10.8L14 2Z" fill="currentColor"/>
+            </svg>
+            <div class="absolute -bottom-16 left-12 w-56 h-36 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="space-y-2 max-w-xl">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/12 border border-white/20 backdrop-blur-xs text-[11px] font-semibold text-blue-50">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                  <span>Lộ trình từ vựng trực quan</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Tiếp tục học hôm nay</h1>
                 <p class="text-blue-100/90 text-xs sm:text-sm">
-                  ${readyTopicCount} chủ đề sẵn sàng · ${VOCAB.length} từ vựng chuẩn US/UK
+                  ${readyTopicCount} chủ đề sẵn sàng &middot; ${VOCAB.length} từ vựng chuẩn US/UK
                 </p>
               </div>
 
-              <!-- 3 Clean Clickable Stat Tiles -->
-              <div class="grid grid-cols-3 gap-2.5 sm:min-w-[300px]">
+              <!-- 3 Tactile Hover-Lift Stat Tiles -->
+              <div class="grid grid-cols-3 gap-2.5 sm:min-w-[330px]">
                 <button data-action="open-stats-modal" data-tab="learned" type="button" title="Xem từ đã thuộc theo chủ đề"
-                  class="group bg-white/12 hover:bg-white/20 border border-white/15 rounded-xl px-3 py-2.5 text-center transition cursor-pointer">
-                  <div class="text-lg sm:text-xl font-bold text-white">${totalLearned}/${VOCAB.length}</div>
-                  <div class="text-[11px] text-blue-100 font-medium mt-0.5">Đã thuộc &rsaquo;</div>
+                  class="hero-stat-tile group bg-white/13 border border-white/20 backdrop-blur-xs rounded-xl px-3 py-3 text-center cursor-pointer">
+                  <div class="w-6 h-6 mx-auto mb-1.5 rounded-lg bg-white/15 flex items-center justify-center text-sky-200 group-hover:scale-110 transition-transform">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 8.2L7.1 10.1L10.9 6.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="text-lg sm:text-xl font-extrabold text-white leading-tight">${totalLearned}/${VOCAB.length}</div>
+                  <div class="text-[11px] text-blue-100 font-medium mt-0.5 inline-flex items-center gap-0.5">
+                    <span>Đã thuộc</span>
+                    <span class="inline-block transition-transform group-hover:translate-x-0.5">&rsaquo;</span>
+                  </div>
                 </button>
                 <button data-action="open-stats-modal" data-tab="fav-topics" type="button" title="Xem chủ đề yêu thích"
-                  class="group bg-white/12 hover:bg-white/20 border border-white/15 rounded-xl px-3 py-2.5 text-center transition cursor-pointer">
-                  <div class="text-lg sm:text-xl font-bold text-white">${favTopicCount}</div>
-                  <div class="text-[11px] text-blue-100 font-medium mt-0.5">Chủ đề thích &rsaquo;</div>
+                  class="hero-stat-tile group bg-white/13 border border-white/20 backdrop-blur-xs rounded-xl px-3 py-3 text-center cursor-pointer">
+                  <div class="w-6 h-6 mx-auto mb-1.5 rounded-lg bg-white/15 flex items-center justify-center text-violet-200 group-hover:scale-110 transition-transform">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><path d="M8 2.2L9.7 5.7L13.5 6.2L10.7 8.9L11.4 12.7L8 10.9L4.6 12.7L5.3 8.9L2.5 6.2L6.3 5.7L8 2.2Z" fill="currentColor"/></svg>
+                  </div>
+                  <div class="text-lg sm:text-xl font-extrabold text-white leading-tight">${favTopicCount}</div>
+                  <div class="text-[11px] text-blue-100 font-medium mt-0.5 inline-flex items-center gap-0.5">
+                    <span>Chủ đề thích</span>
+                    <span class="inline-block transition-transform group-hover:translate-x-0.5">&rsaquo;</span>
+                  </div>
                 </button>
                 <button data-action="open-stats-modal" data-tab="quiz-history" type="button" title="Xem lịch sử điểm kiểm tra"
-                  class="group bg-white/12 hover:bg-white/20 border border-white/15 rounded-xl px-3 py-2.5 text-center transition cursor-pointer">
-                  <div class="text-lg sm:text-xl font-bold text-white">${getQuizAverageScore()}</div>
-                  <div class="text-[11px] text-blue-100 font-medium mt-0.5">TB 20 bài &rsaquo;</div>
+                  class="hero-stat-tile group bg-white/13 border border-white/20 backdrop-blur-xs rounded-xl px-3 py-3 text-center cursor-pointer">
+                  <div class="w-6 h-6 mx-auto mb-1.5 rounded-lg bg-white/15 flex items-center justify-center text-blue-100 group-hover:scale-110 transition-transform">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="9" width="2.6" height="4.5" rx="1" fill="currentColor" opacity="0.7"/><rect x="6.7" y="6" width="2.6" height="7.5" rx="1" fill="currentColor" opacity="0.88"/><rect x="10.9" y="3" width="2.6" height="10.5" rx="1" fill="currentColor"/></svg>
+                  </div>
+                  <div class="text-lg sm:text-xl font-extrabold text-white leading-tight">${getQuizAverageScore()}</div>
+                  <div class="text-[11px] text-blue-100 font-medium mt-0.5 inline-flex items-center gap-0.5">
+                    <span>TB 20 bài</span>
+                    <span class="inline-block transition-transform group-hover:translate-x-0.5">&rsaquo;</span>
+                  </div>
                 </button>
               </div>
             </div>
 
-            <div class="mt-4 pt-3.5 border-t border-white/15">
+            <div class="relative z-10 mt-4 pt-3.5 border-t border-white/18">
               <div class="flex justify-between text-xs text-blue-100 mb-1.5">
-                <span class="font-medium">Tiến độ</span>
+                <span class="font-semibold">Tiến độ tích lũy</span>
                 <span class="font-bold text-white">${totalPct}%</span>
               </div>
-              <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
-                <div class="bg-white h-full rounded-full transition-all duration-500" style="width: ${totalPct}%"></div>
+              <div class="w-full h-2.5 bg-slate-950/25 rounded-full overflow-hidden p-[2px]">
+                <div class="bg-gradient-to-r from-sky-200 via-white to-violet-200 h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(255,255,255,0.45)]" style="width: ${totalPct}%"></div>
               </div>
             </div>
           </div>
@@ -1870,48 +1953,98 @@
             ${searchResultsHtml}
           </div>
 
-          <!-- Clean 4-Mode Quick Access Bar (Zero AI Clutter) -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Bespoke 4-Mode Quick Access Cards (Geometric Brand Marks + Hover-Lift) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <button data-nav="learn" type="button"
-              class="group text-left rounded-xl bg-white hover:border-[#2563EB] border border-slate-200 p-4 flex items-start gap-3 shadow-2xs transition">
-              <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition">
-                <i data-lucide="book-open" class="w-5 h-5"></i>
+              class="mode-card-rich group text-left rounded-2xl bg-white hover:border-[#2563EB] border border-slate-200/90 p-4 flex items-center gap-3.5 shadow-2xs cursor-pointer">
+              <svg class="absolute -right-3 -bottom-3 w-16 h-16 text-[#2563EB]/[0.05] pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="44" cy="44" r="24" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="44" r="13" fill="currentColor"/></svg>
+              <div class="w-12 h-12 shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2">
+                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="44" height="44" rx="13" fill="#EFF6FF"/>
+                  <path d="M10 14.5C10 12.567 11.567 11 13.5 11H22.5V35.5H13.5C11.567 35.5 10 33.933 10 32V14.5Z" fill="#93C5FD"/>
+                  <path d="M25.5 11H34.5C36.433 11 38 12.567 38 14.5V32C38 33.933 36.433 35.5 34.5 35.5H25.5V11Z" fill="#2563EB"/>
+                  <rect x="22.5" y="11" width="3" height="24.5" fill="#1E40AF"/>
+                  <path d="M29.5 11H34V19.5L31.75 17.6L29.5 19.5V11Z" fill="#FFFFFF"/>
+                  <rect x="13.5" y="17.5" width="6" height="2.6" rx="1.3" fill="#1E40AF"/>
+                  <rect x="13.5" y="23" width="6" height="2.6" rx="1.3" fill="#1E40AF" opacity="0.55"/>
+                  <rect x="28.5" y="24" width="6.5" height="2.6" rx="1.3" fill="#FFFFFF" opacity="0.92"/>
+                  <rect x="28.5" y="29" width="4.5" height="2.6" rx="1.3" fill="#BFDBFE"/>
+                </svg>
               </div>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-900">Học từ vựng</div>
+              <div class="relative z-10 min-w-0 flex-1">
+                <div class="text-sm font-bold text-slate-900 group-hover:text-[#1D4ED8] transition-colors flex items-center justify-between gap-1">
+                  <span class="truncate">Học từ vựng</span>
+                  <span class="text-xs text-slate-300 group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition-all hidden sm:inline">&rarr;</span>
+                </div>
                 <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Ảnh, IPA &amp; ví dụ</p>
               </div>
             </button>
 
             <button data-nav="flashcard" type="button"
-              class="group text-left rounded-xl bg-white hover:border-[#6D28D9] border border-slate-200 p-4 flex items-start gap-3 shadow-2xs transition">
-              <div class="w-10 h-10 rounded-lg bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center shrink-0 group-hover:bg-[#6D28D9] group-hover:text-white transition">
-                <i data-lucide="layers" class="w-5 h-5"></i>
+              class="mode-card-rich mode-violet group text-left rounded-2xl bg-white hover:border-[#6D28D9] border border-slate-200/90 p-4 flex items-center gap-3.5 shadow-2xs cursor-pointer">
+              <svg class="absolute -right-3 -bottom-3 w-16 h-16 text-[#6D28D9]/[0.05] pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="24" y="24" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2"/><rect x="34" y="34" width="16" height="16" rx="4" fill="currentColor"/></svg>
+              <div class="w-12 h-12 shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2">
+                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="44" height="44" rx="13" fill="#F5F3FF"/>
+                  <rect x="10" y="11" width="22" height="26" rx="5.5" transform="rotate(-11 10 11)" fill="#C4B5FD"/>
+                  <rect x="15" y="11" width="23" height="27" rx="5.5" fill="#6D28D9"/>
+                  <path d="M31 11H32.5C35.5376 11 38 13.4624 38 16.5V18H33.5C32.1193 18 31 16.8807 31 15.5V11Z" fill="#DDD6FE"/>
+                  <rect x="19.5" y="22" width="13.5" height="3" rx="1.5" fill="#FFFFFF"/>
+                  <rect x="19.5" y="28" width="8.5" height="2.8" rx="1.4" fill="#DDD6FE"/>
+                  <circle cx="21.5" cy="16.5" r="2" fill="#A78BFA"/>
+                </svg>
               </div>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-900">Thẻ ghi nhớ</div>
+              <div class="relative z-10 min-w-0 flex-1">
+                <div class="text-sm font-bold text-slate-900 group-hover:text-[#5B21B6] transition-colors flex items-center justify-between gap-1">
+                  <span class="truncate">Thẻ ghi nhớ</span>
+                  <span class="text-xs text-slate-300 group-hover:text-[#6D28D9] group-hover:translate-x-0.5 transition-all hidden sm:inline">&rarr;</span>
+                </div>
                 <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Vuốt thẻ &amp; lật 3D</p>
               </div>
             </button>
 
             <button data-nav="games" type="button"
-              class="group text-left rounded-xl bg-white hover:border-[#2563EB] border border-slate-200 p-4 flex items-start gap-3 shadow-2xs transition">
-              <div class="w-10 h-10 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition">
-                <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+              class="mode-card-rich group text-left rounded-2xl bg-white hover:border-[#2563EB] border border-slate-200/90 p-4 flex items-center gap-3.5 shadow-2xs cursor-pointer">
+              <svg class="absolute -right-3 -bottom-3 w-16 h-16 text-[#2563EB]/[0.05] pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M44 18L58 44L44 58L18 44L44 18Z" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="44" r="9" fill="currentColor"/></svg>
+              <div class="w-12 h-12 shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2">
+                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="44" height="44" rx="13" fill="#EFF6FF"/>
+                  <rect x="8.5" y="13.5" width="31" height="21" rx="10.5" fill="#2563EB"/>
+                  <path d="M18 13.5H30C33.5 13.5 36.2 15.2 37.6 17.5H10.4C11.8 15.2 14.5 13.5 18 13.5Z" fill="#3B82F6"/>
+                  <rect x="16.5" y="19" width="3.2" height="10" rx="1.6" fill="#FFFFFF"/>
+                  <rect x="13.1" y="22.4" width="10" height="3.2" rx="1.6" fill="#FFFFFF"/>
+                  <circle cx="31.5" cy="21.5" r="2.3" fill="#FFFFFF"/>
+                  <circle cx="28.5" cy="26.5" r="2.3" fill="#93C5FD"/>
+                  <circle cx="34.5" cy="26.5" r="2.3" fill="#BFDBFE"/>
+                </svg>
               </div>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-900">Trò chơi</div>
+              <div class="relative z-10 min-w-0 flex-1">
+                <div class="text-sm font-bold text-slate-900 group-hover:text-[#1D4ED8] transition-colors flex items-center justify-between gap-1">
+                  <span class="truncate">Trò chơi</span>
+                  <span class="text-xs text-slate-300 group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition-all hidden sm:inline">&rarr;</span>
+                </div>
                 <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">4 chế độ luyện phản xạ</p>
               </div>
             </button>
 
             <button data-action="open-ai-tab" type="button"
-              class="group text-left rounded-xl bg-white hover:border-[#6D28D9] border border-slate-200 p-4 flex items-start gap-3 shadow-2xs transition">
-              <div class="w-10 h-10 rounded-lg bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center shrink-0 group-hover:bg-[#6D28D9] group-hover:text-white transition">
-                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              class="mode-card-rich mode-violet group text-left rounded-2xl bg-white hover:border-[#6D28D9] border border-slate-200/90 p-4 flex items-center gap-3.5 shadow-2xs cursor-pointer">
+              <svg class="absolute -right-3 -bottom-3 w-16 h-16 text-[#6D28D9]/[0.05] pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="44" cy="44" r="24" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><circle cx="44" cy="44" r="12" fill="currentColor"/></svg>
+              <div class="w-12 h-12 shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2">
+                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="44" height="44" rx="13" fill="#F5F3FF"/>
+                  <path d="M35.5 10.5C37.8 12.1 39.2 14.7 39.2 17.6" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M10 19.5C10 13.9772 14.4772 9.5 20 9.5H27C32.5228 9.5 37 13.9772 37 19.5V23.5C37 29.0228 32.5228 33.5 27 33.5H19.5L12.2 37.8C11.2 38.4 10 37.68 10 36.52V19.5Z" fill="#6D28D9"/>
+                  <rect x="17.5" y="18" width="3.2" height="7" rx="1.6" fill="#DDD6FE"/>
+                  <rect x="22.2" y="15" width="3.2" height="13" rx="1.6" fill="#FFFFFF"/>
+                  <rect x="26.9" y="17" width="3.2" height="9" rx="1.6" fill="#DDD6FE"/>
+                </svg>
               </div>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-900">Luyện nói AI</div>
+              <div class="relative z-10 min-w-0 flex-1">
+                <div class="text-sm font-bold text-slate-900 group-hover:text-[#5B21B6] transition-colors flex items-center justify-between gap-1">
+                  <span class="truncate">Luyện nói AI</span>
+                  <span class="text-xs text-slate-300 group-hover:text-[#6D28D9] group-hover:translate-x-0.5 transition-all hidden sm:inline">&rarr;</span>
+                </div>
                 <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">Hội thoại &amp; sửa câu</p>
               </div>
             </button>
